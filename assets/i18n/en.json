@@ -18,7 +18,8 @@
     "contact": "Contact"
   },
   "hero": {
-    "kicker": "Hi, I'm Fadi Botros.",
+    "kicker": "Hi, I'm",
+    "name": "Fadi Botros",
     "title": "Building systems that make businesses work.",
     "subtitle": "Backend Software Engineer & Odoo Developer",
     "description": "I build backend systems, ERP solutions, and workflow automations that connect technology with real business needs.",

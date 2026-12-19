@@ -23,7 +23,7 @@ window.I18n = {
         }
         if (!this.cache[lang]) {
             const url = `${window.I18N_CONFIG.basePath}/${lang}.json`;
-            const response = await fetch(url);
+            const response = await fetch(url, { cache: 'no-store' });
             if (!response.ok) {
                 throw new Error(`Locale not found: ${url}`);
             }

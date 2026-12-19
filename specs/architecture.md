@@ -22,7 +22,7 @@ Static shell: `index.html` loads HTML fragments **in parallel** (`Promise.all`) 
 
 Full V2 restructuring (Featured Projects, Career Timeline, More Projects) is **not** implemented yet.
 
-1. **Hero** — personal kicker, headline, role, description, portrait, technical identity chips, compact catalog count; **two CTAs** (Explore my work → `#odoo-projects`, Get in touch → `#contact`)
+1. **Hero** — greeting, name, role, headline, description, integrated portrait, technical identity line, compact catalog count; **two CTAs** (Explore my work → `#odoo-projects`, Get in touch → `#contact`)
 2. **About** — summary + glance card (LinkedIn / GitHub)
 3. **Experience** — ASAS → Freelance → SAMWare → education strip
 4. **Skills** — Backend/APIs, ERP & automation (Odoo), Frontend, DBs, DevOps, Testing, Tools
@@ -40,9 +40,10 @@ Hamburger is a `<button>` with `aria-expanded` / `aria-controls`.
 
 ## Hero
 
-- Copy keys: `hero.kicker`, `hero.title`, `hero.subtitle`, `hero.description`, `hero.viewProjects`, `hero.contactMe`
-- Portrait: `assets/images/fadi.webp` with `fadi.png` fallback. Keep the original PNG.
-- Identity chips (hardcoded except Automation): Laravel, Odoo, REST APIs, `hero.identityAutomation`
+- Copy keys: `hero.kicker`, `hero.name`, `hero.title`, `hero.subtitle`, `hero.description`, `hero.viewProjects`, `hero.contactMe`
+- Portrait: `assets/images/fadi.webp` with `fadi.png` fallback. Keep the original PNG. Desktop caption repeats name + role.
+- Identity line (hardcoded except Automation): Laravel, Odoo, REST APIs, `hero.identityAutomation`
+- Component and locale fetches use `cache: 'no-store'` so updated HTML/JSON is not served from a stale browser cache.
 - No typewriter, floating icons, count-up, or scroll parallax
 
 ## Hero stats

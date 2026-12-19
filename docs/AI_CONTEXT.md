@@ -197,7 +197,7 @@ RBAC, Stripe, Firebase, Odoo bus, etc. appear only in portfolio copy about **oth
 - Vanilla JS, globals (`window.I18n`, `PROJECTS_CATALOG`, `PortfolioApp`), no modules on the live path.
 - Escape catalog/i18n strings in card HTML via `escapeHtml()` in `js/projects.js`.
 - Root-absolute asset URLs in catalog and most markup. Hero portrait uses `assets/images/fadi.webp` with `fadi.png` fallback; keep the original PNG.
-- Skill **tags** in `components/skills.html`, hero identity chips (except Automation), and experience **dates/company badges** are hardcoded in HTML, not i18n.
+- Skill **tags** in `components/skills.html`, hero identity line (except Automation), and experience **dates/company badges** are hardcoded in HTML, not i18n.
 - Design: Phase 1 semantic tokens, Inter / IBM Plex Sans Arabic / JetBrains Mono, light default. Remaining sections keep current structure until later V2 phases.
 - `styles/main.css` is large and still contains older `.skill-card` / `.skill-progress` / `.category-tab` rules unused by current `skills.html`.
 - After `setLanguage()`, `renderProjects()` rebuilds cards; hover listeners bound in `setupHoverEffects()` at init are **not** reattached. **Likely bug; not visually re-verified this pass.**

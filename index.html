@@ -77,7 +77,7 @@
 
                 await Promise.all(
                     components.map(async ({ id, file }) => {
-                        const response = await fetch(file);
+                        const response = await fetch(file, { cache: 'no-store' });
                         if (!response.ok) {
                             throw new Error(`Failed to load ${file}: ${response.status}`);
                         }
