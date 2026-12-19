@@ -38,7 +38,7 @@ Do **not** leave specs for “later”. Incomplete specs = incomplete task.
 3. Prefer `hidden: true` over deleting private project data.
 4. Do not re-add **Maestro**.
 5. Do not add LinkedIn to the top nav (about card and contact only; hero uses Projects + Contact CTAs).
-6. Hero project count is computed from non-hidden catalog entries (`data-stat="catalog-count"`).
+6. Hero project count is computed from non-hidden catalog entries (`data-stat="catalog-count"`) and shown as a compact meta line, not a dominant stat block.
 7. Odoo screenshots: `assets/images/projects/odoo/{food-wms,kds}/` with `cover.png` + numbered files.
 8. CV deep links: prefer `/p/{catalog-id}` (Netlify rewrite); also `?project=` and legacy `#project-`.
 9. Do not extend legacy `js/main.js` / `assets/scripts/**` for the live site unless migrating.

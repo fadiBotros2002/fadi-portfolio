@@ -1,73 +1,47 @@
 <section id="home" class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-container">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title" data-i18n="hero.title">Backend engineer building ERP workflows and production APIs</h1>
-                <div class="hero-subtitle-container">
-                    <h2 class="hero-subtitle" data-i18n="hero.subtitle">Backend Software Engineer · Odoo Developer</h2>
-                    <div class="typing-cursor" aria-hidden="true"></div>
-                </div>
-                <p class="hero-description" data-i18n="hero.description">
-                    I design Laravel/Odoo backends that automate ops workflows — inventory, POS, and document systems — with RBAC, queues, and API integrations built for production use.
-                </p>
-                <div class="hero-chips">
-                    <span class="hero-chip">Laravel</span>
-                    <span class="hero-chip">Odoo 19</span>
-                    <span class="hero-chip">FilamentPHP</span>
-                    <span class="hero-chip">n8n</span>
-                    <span class="hero-chip">PostgreSQL</span>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number" data-stat="catalog-count" data-target="0">0</span>
-                        <span class="stat-label" data-i18n="hero.statProjects">Highlighted builds</span>
-                    </div>
-                    <div class="stat-item stat-item--static">
-                        <span class="stat-number-static">2025</span>
-                        <span class="stat-label" data-i18n="hero.statDegree">B.Sc. graduation year</span>
-                    </div>
-                </div>
-                <div class="hero-buttons">
-                    <a href="#odoo-projects" class="btn btn-primary">
-                        <span data-i18n="hero.viewProjects">View projects</span>
-                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        <span data-i18n="hero.contactMe">Contact me</span>
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                    </a>
-                </div>
+        <p class="hero-kicker" data-i18n="hero.kicker">Hi, I'm Fadi Botros.</p>
+        <h1 class="hero-title" data-i18n="hero.title">Building systems that make businesses work.</h1>
+        <p class="hero-role" data-i18n="hero.subtitle">Backend Software Engineer &amp; Odoo Developer</p>
+        <figure class="hero-portrait">
+            <div class="hero-portrait__frame">
+                <picture>
+                    <source srcset="/assets/images/fadi.webp" type="image/webp">
+                    <img
+                        class="profile-photo"
+                        src="/assets/images/fadi.png"
+                        alt="Fadi Sameer Botros"
+                        data-i18n-alt="hero.portraitAlt"
+                        width="560"
+                        height="560"
+                        decoding="async"
+                        fetchpriority="high"
+                    >
+                </picture>
             </div>
+        </figure>
+        <p class="hero-description" data-i18n="hero.description">
+            I build backend systems, ERP solutions, and workflow automations that connect technology with real business needs.
+        </p>
+        <div class="hero-buttons">
+            <a href="#odoo-projects" class="btn btn-primary">
+                <span data-i18n="hero.viewProjects">Explore my work</span>
+                <i class="fas fa-arrow-right hero-cta-icon" aria-hidden="true"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+                <span data-i18n="hero.contactMe">Get in touch</span>
+            </a>
         </div>
-        <div class="hero-image">
-            <div class="profile-img-container">
-                <div class="profile-img" aria-hidden="true">
-                    <div class="profile-placeholder">
-                        <img
-                            class="profile-photo"
-                            src="assets/images/fadi.png"
-                            alt="Fadi Sameer Botros"
-                            width="280"
-                            height="280"
-                            decoding="async"
-                            onload="this.parentElement.classList.add('has-profile-image');"
-                            onerror="this.remove();"
-                        >
-                        <span class="profile-initials">FS</span>
-                    </div>
-                </div>
-                <div class="floating-elements" aria-hidden="true">
-                    <div class="floating-element"><i class="fab fa-php"></i></div>
-                    <div class="floating-element"><i class="fab fa-laravel"></i></div>
-                    <div class="floating-element"><i class="fas fa-database"></i></div>
-                    <div class="floating-element"><i class="fas fa-network-wired"></i></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="hero-scroll-indicator">
-        <div class="scroll-text" data-i18n="hero.scrollHint">Scroll to explore</div>
-        <div class="scroll-arrow"><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
+        <ul class="hero-identity" data-i18n-aria-label="hero.identityLabel" aria-label="Technical focus">
+            <li>Laravel</li>
+            <li>Odoo</li>
+            <li>REST APIs</li>
+            <li data-i18n="hero.identityAutomation">Automation</li>
+        </ul>
+        <p class="hero-meta">
+            <span class="stat-number" data-stat="catalog-count">8</span>
+            <span data-i18n="hero.statProjects">selected projects</span>
+        </p>
     </div>
 </section>

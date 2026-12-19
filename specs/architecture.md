@@ -6,39 +6,52 @@ Static shell: `index.html` loads HTML fragments **in parallel** (`Promise.all`) 
 
 | Path | Role |
 |------|------|
-| `index.html` | Shell: mounts `#navigation`, `#hero`, … `#footer`; early theme/lang FOUC script |
-| `components/*.html` | Section markup; copy via `data-i18n` keys |
+| `index.html` | Shell: skip link, `<main id="main">`, mounts `#navigation`, `#hero`, … `#footer`; early theme/lang FOUC script |
+| `components/*.html` | Section markup; copy via `data-i18n` / `data-i18n-aria-label` / `data-i18n-alt` |
 | `js/i18n/config.js` | Locales, cycle, `basePath` |
-| `js/i18n/loader.js` | `window.I18n` — load JSON, `t()`, `apply()` |
+| `js/i18n/loader.js` | `window.I18n` — load JSON, `t()`, `apply()` (text, aria-label, alt) |
 | `js/projects-catalog.js` | `PROJECTS_CATALOG` structure only (no user-facing text) |
 | `js/projects.js` | Renders into `#odooProjectsGrid` + `#projectsGrid` by `group` |
-| `js/app.js` | Theme, language picker, nav, scroll, **hero catalog count**; `renderProjects()` |
-| `styles/main.css` | Main styles (incl. `.projects-group`) |
-| `assets/styles/themes/{light,dark}.css` | Theme variables |
+| `js/app.js` | Theme, language picker, accessible nav, **hero catalog count**; `renderProjects()` |
+| `styles/main.css` | Design tokens, layout, Phase 1 nav/hero, remaining-section token remap |
+| `assets/styles/themes/{light,dark}.css` | Semantic theme tokens |
 | `assets/i18n/{en,ar,de}.json` | All UI + project copy |
 | `netlify.toml` | Deploy |
 
-## Page sections (CV-aligned order)
+## Page sections (current order — Phase 1)
 
-1. **Hero** — Backend · Odoo positioning; chips; stats; **two CTAs** (Projects → `#odoo-projects`, Contact → `#contact`)
+Full V2 restructuring (Featured Projects, Career Timeline, More Projects) is **not** implemented yet.
+
+1. **Hero** — personal kicker, headline, role, description, portrait, technical identity chips, compact catalog count; **two CTAs** (Explore my work → `#odoo-projects`, Get in touch → `#contact`)
 2. **About** — summary + glance card (LinkedIn / GitHub)
 3. **Experience** — ASAS → Freelance → SAMWare → education strip
 4. **Skills** — Backend/APIs, ERP & automation (Odoo), Frontend, DBs, DevOps, Testing, Tools
 5. **Projects** — two groups: Odoo ERP (`#odoo-projects`) then Software & automation
 6. **Contact** / **Footer**
 
+Navigation sits outside `<main>`.
+
 ## Navigation
 
-`components/navigation.html`: Home, Profile, Experience, Skills, Projects, Contact.  
+`components/navigation.html`: wordmark **FB** + Fadi Botros; Home, Profile, Experience, Skills, Projects, Contact.  
+One theme toggle and one language `<select>` live in the header on all breakpoints. The mobile panel contains links only.  
+Hamburger is a `<button>` with `aria-expanded` / `aria-controls`.  
 **No LinkedIn item in the top bar** — LinkedIn stays on the about card and contact only (not in the hero CTA row).
+
+## Hero
+
+- Copy keys: `hero.kicker`, `hero.title`, `hero.subtitle`, `hero.description`, `hero.viewProjects`, `hero.contactMe`
+- Portrait: `assets/images/fadi.webp` with `fadi.png` fallback. Keep the original PNG.
+- Identity chips (hardcoded except Automation): Laravel, Odoo, REST APIs, `hero.identityAutomation`
+- No typewriter, floating icons, count-up, or scroll parallax
 
 ## Hero stats
 
 | Stat | Source |
 |------|--------|
-| Project count | **Dynamic** — `data-stat="catalog-count"`; `setupStatsCounter()` in `js/app.js` sets `data-target` from `PROJECTS_CATALOG.filter(p => !p.hidden).length` |
-| Years (`2`) | Static `data-target` in `components/hero.html` |
-| Graduation (`2025`) | Static text |
+| Project count | **Dynamic** — compact `data-stat="catalog-count"`; `setupCatalogCount()` in `js/app.js` writes the non-hidden catalog length immediately |
+
+Do not add weak static stats (years, graduation year) to the hero.
 
 ## Projects UI
 
@@ -46,7 +59,7 @@ Static shell: `index.html` loads HTML fragments **in parallel** (`Promise.all`) 
 - Primary CTA in hero: `#odoo-projects`
 - Images: if `img` fails → hidden + icon fallback (`project-icon--visible`)
 - Each card: `id="project-{catalog-id}"` (e.g. `#project-odoo-food-wms`)
-- Deep link: `#project-{id}` — `scrollToProjectHash()` retries until the card exists, then re-scrolls after body fade-in (`history.scrollRestoration = 'manual'`). Also on `hashchange` + `window.load`.
+- Deep link: `#project-{id}` — `openDeepLinkedProject()` retries until the card exists (`history.scrollRestoration = 'manual'`). Live JS still has no dedicated `hashchange` listener after first paint.
 
 ### CV deep links (use these)
 
@@ -78,11 +91,11 @@ Prefer not to extend unless migrating away from `js/app.js`:
 
 ## Runtime flow
 
-1. Early script sets `data-theme` + `lang`/`dir` from `localStorage`.
+1. Early script sets `data-theme`, `color-scheme`, + `lang`/`dir` from `localStorage`.
 2. Component HTML fetched **in parallel** (`Promise.all`) into placeholders.
-3. `PortfolioApp` → `I18n.load(lang)` → `applyTranslations()` → `renderProjects()` + stats counter.
+3. `PortfolioApp` → `I18n.load(lang)` → `applyTranslations()` → `renderProjects()` + catalog count.
 4. Language change: reload locale JSON, re-apply DOM + re-render projects.
 
 ## Design constraints
 
-CV-style layout: skill panels/tags, project cards with optional image + gallery, light default theme, IBM Plex / Tajawal for Arabic. Do not invent a second design system.
+Phase 1 visual identity: Linear/Vercel-inspired, semantic tokens, Inter (EN/DE), IBM Plex Sans Arabic (AR), JetBrains Mono for technical labels. Light remains the default unless `localStorage.theme` is set. Support light/dark, en/ar RTL/de. Do not migrate off the static HTML/CSS/vanilla JS stack. Remaining sections keep their current structure until later phases; they consume the semantic token remap so dark mode stays readable.

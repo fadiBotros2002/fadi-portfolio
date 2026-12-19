@@ -1,65 +1,80 @@
-/* Dark Theme Variables */
+/* Dark theme — semantic tokens */
 [data-theme="dark"] {
-    /* Primary Colors */
-    --color-primary: #3b82f6;
-    --color-primary-light: #60a5fa;
-    --color-primary-dark: #2563eb;
-    --color-secondary: #94a3b8;
-    --color-accent: #f59e0b;
-    --color-success: #10b981;
-    --color-error: #ef4444;
-    --color-warning: #f59e0b;
-    --color-info: #3b82f6;
-    
-    /* Neutral Colors */
-    --color-white: #0f172a;
-    --color-gray-50: #1e293b;
-    --color-gray-100: #334155;
-    --color-gray-200: #475569;
-    --color-gray-300: #64748b;
-    --color-gray-400: #94a3b8;
-    --color-gray-500: #cbd5e1;
-    --color-gray-600: #e2e8f0;
-    --color-gray-700: #f1f5f9;
-    --color-gray-800: #f8fafc;
-    --color-gray-900: #ffffff;
-    
-    /* Background Colors */
-    --bg-primary: var(--color-gray-50);
-    --bg-secondary: var(--color-gray-100);
-    --bg-tertiary: var(--color-gray-200);
-    --bg-inverse: var(--color-gray-900);
-    
-    /* Text Colors */
-    --text-primary: var(--color-gray-900);
-    --text-secondary: var(--color-gray-700);
-    --text-tertiary: var(--color-gray-600);
-    --text-inverse: var(--color-white);
-    --text-muted: var(--color-gray-500);
-    
-    /* Border Colors */
-    --border-primary: var(--color-gray-200);
-    --border-secondary: var(--color-gray-300);
-    --border-focus: var(--color-primary);
-    
-    /* Shadow Colors */
-    --shadow-color: rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+
+    --bg-primary: #090e17;
+    --bg-secondary: #0d1420;
+    --bg-surface: #131c2b;
+    --bg-elevated: #182334;
+    --bg-inverse: #f1f5f9;
+    --bg-hero: #090e17;
+    --bg-muted: #1a2536;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --text-muted: #8b9bb0;
+    --text-inverse: #090e17;
+    --text-on-accent: #041018;
+
+    --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --accent-secondary: #a78bfa;
+    --accent-secondary-soft: rgba(167, 139, 250, 0.14);
+
+    --border-primary: #243044;
+    --border-secondary: #334155;
+    --border-focus: #38bdf8;
+
+    --navbar-bg: rgba(9, 14, 23, 0.82);
+    --navbar-text: #cbd5e1;
+    --navbar-border: rgba(241, 245, 249, 0.08);
+
+    --card-bg: #131c2b;
+    --card-border: #243044;
+    --input-bg: #131c2b;
+    --input-border: #334155;
+
+    --button-primary-bg: #38bdf8;
+    --button-primary-text: #041018;
+    --button-primary-hover: #7dd3fc;
+    --button-secondary-bg: transparent;
+    --button-secondary-text: #f1f5f9;
+    --button-secondary-border: #334155;
+    --button-secondary-hover: #1a2536;
+
+    --shadow-color: rgba(0, 0, 0, 0.35);
     --shadow-hover: rgba(0, 0, 0, 0.5);
-    
-    /* Gradients */
-    --gradient-primary: linear-gradient(148deg, #020617 0%, #172554 40%, #155e75 90%, #0c4a6e 100%);
-    --gradient-secondary: linear-gradient(135deg, #94a3b8 0%, #cbd5e1 100%);
-    --gradient-success: linear-gradient(135deg, #10b981 0%, #34d399 100%);
-    
-    /* Component Specific */
-    --navbar-bg: rgba(15, 23, 42, 0.95);
-    --navbar-text: var(--color-gray-700);
-    --card-bg: var(--color-gray-100);
-    --card-border: var(--color-gray-200);
-    --input-bg: var(--color-gray-100);
-    --input-border: var(--color-gray-300);
-    --button-primary-bg: var(--color-primary);
-    --button-primary-text: var(--color-white);
-    --button-secondary-bg: var(--color-gray-200);
-    --button-secondary-text: var(--color-gray-700);
+    --grid-line: rgba(241, 245, 249, 0.06);
+    --hero-glow: rgba(56, 189, 248, 0.12);
+
+    --success: #34d399;
+    --error: #f87171;
+    --warning: #fbbf24;
+
+    /* Legacy aliases mapped to semantic tokens (no inverted scales) */
+    --color-primary: var(--accent);
+    --color-primary-light: #7dd3fc;
+    --color-primary-dark: #0ea5e9;
+    --color-secondary: var(--text-muted);
+    --color-accent: #fbbf24;
+    --color-success: var(--success);
+    --color-error: var(--error);
+    --color-warning: var(--warning);
+    --color-info: var(--accent);
+    --color-white: #f8fafc;
+    --color-gray-50: #0d1420;
+    --color-gray-100: #131c2b;
+    --color-gray-200: #243044;
+    --color-gray-300: #334155;
+    --color-gray-400: #64748b;
+    --color-gray-500: #8b9bb0;
+    --color-gray-600: #cbd5e1;
+    --color-gray-700: #e2e8f0;
+    --color-gray-800: #f1f5f9;
+    --color-gray-900: #f8fafc;
+    --gradient-primary: linear-gradient(180deg, #131c2b 0%, #0d1420 100%);
+    --gradient-secondary: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+    --gradient-success: linear-gradient(135deg, #059669 0%, #34d399 100%);
 }

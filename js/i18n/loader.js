@@ -46,6 +46,14 @@ window.I18n = {
                 el.textContent = value;
             }
         });
+        scope.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+            const value = this.t(el.getAttribute('data-i18n-aria-label'));
+            if (value !== '') el.setAttribute('aria-label', value);
+        });
+        scope.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+            const value = this.t(el.getAttribute('data-i18n-alt'));
+            if (value !== '') el.setAttribute('alt', value);
+        });
     },
 
     nextLang(current) {

@@ -1,61 +1,60 @@
-<!-- Navigation Component -->
-<nav class="navbar">
-    <div class="nav-container">
-        <div class="nav-logo">
-            <h2><span class="nav-logo-full">Fadi Sameer Botros</span><span class="nav-logo-short">Fadi Botros</span></h2>
-        </div>
-        <ul class="nav-menu">
-            <li class="nav-item">
-                <a href="#home" class="nav-link" data-i18n="nav.home">Home</a>
-            </li>
-            <li class="nav-item">
-                <a href="#about" class="nav-link" data-i18n="nav.about">Profile</a>
-            </li>
-            <li class="nav-item">
-                <a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a>
-            </li>
-            <li class="nav-item">
-                <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
-            </li>
-            <li class="nav-item">
-                <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
-            </li>
-            <li class="nav-item">
-                <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
-            </li>
-            <li class="nav-item nav-menu-controls" aria-label="Theme and language">
-                <button type="button" class="theme-toggle theme-toggle--menu" aria-label="Toggle theme">
-                    <i class="fas fa-moon theme-icon"></i>
+<header class="site-header">
+    <nav class="navbar" aria-label="Primary" data-i18n-aria-label="a11y.primaryNav">
+        <div class="nav-container">
+            <a href="#home" class="nav-brand">
+                <span class="nav-brand__mark" aria-hidden="true">FB</span>
+                <span class="nav-brand__name">Fadi Botros</span>
+            </a>
+
+            <div class="nav-panel" id="primary-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link" data-i18n="nav.home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link" data-i18n="nav.about">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-controls">
+                <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-i18n-aria-label="a11y.themeToDark">
+                    <i class="fas fa-moon theme-icon" aria-hidden="true"></i>
                 </button>
-                <div class="language-picker language-picker--menu">
-                    <span class="language-picker__icon" aria-hidden="true"><i class="fas fa-globe"></i></span>
-                    <label class="visually-hidden" for="language-select-menu">Choose language</label>
-                    <select id="language-select-menu" class="language-select" aria-label="Choose language">
+                <div class="language-picker">
+                    <label class="visually-hidden" for="language-select-nav" data-i18n="a11y.language">Choose language</label>
+                    <select id="language-select-nav" class="language-select" aria-label="Choose language" data-i18n-aria-label="a11y.language">
                         <option value="en">English</option>
                         <option value="ar">العربية</option>
                         <option value="de">Deutsch</option>
                     </select>
                 </div>
-            </li>
-        </ul>
-        <div class="nav-controls">
-            <button class="theme-toggle" aria-label="Toggle theme">
-                <i class="fas fa-moon theme-icon"></i>
-            </button>
-            <div class="language-picker">
-                <span class="language-picker__icon" aria-hidden="true"><i class="fas fa-globe"></i></span>
-                <label class="visually-hidden" for="language-select-nav">Choose language</label>
-                <select id="language-select-nav" class="language-select" aria-label="Choose language">
-                    <option value="en">English</option>
-                    <option value="ar">العربية</option>
-                    <option value="de">Deutsch</option>
-                </select>
+                <button
+                    type="button"
+                    class="nav-toggle"
+                    aria-expanded="false"
+                    aria-controls="primary-nav"
+                    aria-label="Open menu"
+                    data-i18n-aria-label="a11y.menuOpen"
+                >
+                    <span class="nav-toggle__bars" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
             </div>
         </div>
-        <div class="hamburger">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </div>
-    </div>
-</nav>
+    </nav>
+</header>

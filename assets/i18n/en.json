@@ -1,4 +1,13 @@
 {
+  "a11y": {
+    "skip": "Skip to content",
+    "primaryNav": "Primary",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "themeToDark": "Switch to dark theme",
+    "themeToLight": "Switch to light theme",
+    "language": "Choose language"
+  },
   "nav": {
     "home": "Home",
     "about": "Profile",
@@ -9,16 +18,20 @@
     "contact": "Contact"
   },
   "hero": {
-    "title": "Backend engineer building ERP workflows and production APIs",
-    "subtitle": "Backend Software Engineer · Odoo Developer",
-    "description": "I design Laravel/Odoo backends that automate ops workflows — inventory, POS, and document systems — with RBAC, queues, and API integrations built for production use.",
-    "viewProjects": "View projects",
-    "contactMe": "Contact me",
+    "kicker": "Hi, I'm Fadi Botros.",
+    "title": "Building systems that make businesses work.",
+    "subtitle": "Backend Software Engineer & Odoo Developer",
+    "description": "I build backend systems, ERP solutions, and workflow automations that connect technology with real business needs.",
+    "viewProjects": "Explore my work",
+    "contactMe": "Get in touch",
     "linkedin": "LinkedIn profile",
     "emailCta": "Email me",
-    "statProjects": "Highlighted builds",
+    "statProjects": "selected projects",
     "statDegree": "B.Sc. graduation year",
-    "scrollHint": "Scroll to explore"
+    "scrollHint": "Scroll to explore",
+    "identityLabel": "Technical focus",
+    "identityAutomation": "Automation",
+    "portraitAlt": "Fadi Sameer Botros"
   },
   "about": {
     "title": "Profile",

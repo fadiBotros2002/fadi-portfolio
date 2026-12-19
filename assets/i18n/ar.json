@@ -1,4 +1,13 @@
 {
+  "a11y": {
+    "skip": "تخطَّ إلى المحتوى",
+    "primaryNav": "التنقل الرئيسي",
+    "menuOpen": "فتح القائمة",
+    "menuClose": "إغلاق القائمة",
+    "themeToDark": "التبديل إلى المظهر الداكن",
+    "themeToLight": "التبديل إلى المظهر الفاتح",
+    "language": "اختر اللغة"
+  },
   "nav": {
     "home": "الرئيسية",
     "about": "نبذة",
@@ -9,16 +18,20 @@
     "contact": "تواصل"
   },
   "hero": {
-    "title": "مهندس Backend يبني سير عمل ERP وواجهات API للإنتاج",
-    "subtitle": "مهندس Backend · مطوّر ومنفّذ Odoo",
-    "description": "أصمّم خلفيات Laravel وOdoo تؤتمت سير العمليات — المخزون وPOS والوثائق — مع RBAC وطوابير وتكاملات API جاهزة للإنتاج.",
-    "viewProjects": "عرض المشاريع",
+    "kicker": "مرحباً، أنا فادي بطرس.",
+    "title": "أبني أنظمة تجعل الأعمال تعمل بكفاءة.",
+    "subtitle": "مهندس برمجيات خلفية ومطوّر Odoo",
+    "description": "أبني أنظمة خلفية وحلول ERP وأتمتة لسير العمل، بما يربط التقنية باحتياجات العمل الفعلية.",
+    "viewProjects": "استكشف أعمالي",
     "contactMe": "تواصل معي",
     "linkedin": "ملفي على LinkedIn",
     "emailCta": "إرسال بريد",
     "statProjects": "مشاريع مختارة",
     "statDegree": "تخرج البكالوريوس",
-    "scrollHint": "اكتشف أدناه"
+    "scrollHint": "اكتشف أدناه",
+    "identityLabel": "التركيز التقني",
+    "identityAutomation": "الأتمتة",
+    "portraitAlt": "فادي سمير بطرس"
   },
   "about": {
     "title": "نبذة",
