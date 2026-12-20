@@ -22,3 +22,7 @@ Platform for people with visual impairments: Laravel/MySQL backend, React volunt
 ## Edit tips
 
 Update demo URLs in catalog constants; update prose in all three locale files under `projects.items.visionmate`.
+
+## Case study
+
+The featured dialog uses projects.items.visionmate.{challenge,approach,result} in all three locales. Keep the existing description, links and gallery intact when updating the story.

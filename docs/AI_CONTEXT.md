@@ -21,7 +21,7 @@ Visitor-facing features:
 - Clipboard copy for contact fields; Google Maps link for location.
 - External links: LinkedIn, GitHub, LinkedIn demo posts for selected cards.
 - CV deep links that scroll to a project card.
-- Compact hero project count from non-hidden catalog entries.
+- Compact project count from non-hidden catalog entries.
 
 There is **no** login, CMS, contact-form backend, database, or first-party API.
 
@@ -31,13 +31,13 @@ There is **no** login, CMS, contact-form backend, database, or first-party API.
 
 | Item | Reality in this repo |
 |------|----------------------|
-| Runtime | Static HTML/CSS/vanilla JS. No `package.json`, Composer, bundler, or test runner. |
+| Runtime | Static HTML/CSS/vanilla JS. No `package.json`, Composer, bundler, or required test framework. |
 | Hosting config | `netlify.toml` — `publish = "."` |
 | Fonts | Google Fonts: Inter (EN/DE), IBM Plex Sans Arabic (AR), JetBrains Mono (technical labels) |
-| Icons | Font Awesome **6.4.0** via cdnjs |
+| Icons | Local SVG symbols in index.html |
 | Node / PHP / Odoo versions | **Not applicable** to the live site. Card tags mention Odoo 19, Laravel, Laravel 12, etc. as project metadata only. |
 
-Serve from site root (`<base href="/">` and root-absolute `/js`, `/styles`, `/components`). Opening `index.html` as `file://` will not load fragments or locale JSON (**unverified** on every local server; fetch-based loading requires HTTP).
+Serve from site root (root-absolute `/js`, `/styles`, `/components`). Opening `index.html` as `file://` will not load fragments or locale JSON (**unverified** on every local server; fetch-based loading requires HTTP).
 
 ---
 
@@ -74,9 +74,9 @@ Do not extend unless migrating: `js/main.js`, `js/translations.js`, `js/utils.js
 
 ### Page sections (order)
 
-Hero → About → Experience → Skills → Projects (`#odoo-projects` then software grid) → Contact → Footer.
+Hero → Projects (`#odoo-projects` then software grid) → About → Experience → Skills → Contact → Footer.
 
-Nav (`components/navigation.html`): FB wordmark, Home, Profile, Experience, Skills, Projects, Contact, plus one theme toggle and one language select. **No LinkedIn item in the top bar.** LinkedIn stays on the about card and contact. Hero CTAs: Explore my work (`#odoo-projects`) and Get in touch (`#contact`).
+Nav (`components/navigation.html`): FB wordmark, Home, Projects, Profile, Experience, Skills, Contact, plus one theme toggle and one language select. **No LinkedIn item in the top bar.** LinkedIn stays on the about card and contact. Hero CTAs: Explore my work (`#odoo-projects`) and Get in touch (`#contact`).
 
 ---
 
@@ -113,7 +113,7 @@ Copy (title, period, description, link labels) lives **only** in i18n JSON, neve
 
 **Removed, do not re-add:** `maestro`. Unused image `assets/images/projects/maestro.png` may still exist.
 
-Visible hero count = `PROJECTS_CATALOG.filter(p => !p.hidden).length` (currently **8** if tawtheeq stays hidden).
+Visible project count = `PROJECTS_CATALOG.filter(p => !p.hidden).length` (currently **8** if tawtheeq stays hidden).
 
 ### i18n
 
@@ -140,106 +140,12 @@ Summaries from i18n + `specs/showcase/`:
 
 ---
 
-## 5. Business rules and workflows
+## 5. Runtime notes
 
-Hard rules from specs + `.cursor/rules/portfolio-specs.mdc`:
+See specs/architecture.md for the current layout. Use the original three locales and static stack. Keep Maestro removed, Tawtheeq hidden, LinkedIn off the top bar and CV links stable. Never remove a site project just because it is absent from the CV. The count excludes hidden entries. A hidden flag is not an access control mechanism.
 
-1. Structure in catalog; user-facing prose in `assets/i18n/{en,ar,de}.json`. Keep all three locales in sync.
-2. Prefer `hidden: true` over deleting private project data.
-3. Do not re-add Maestro.
-4. Do not add LinkedIn to the top nav.
-5. Hero project count is computed (`data-stat="catalog-count"`), not hardcoded.
-6. Odoo screenshots: `cover.png` + numbered files, no spaces in filenames.
-7. CV deep links: prefer `/p/{catalog-id}`; also `/?project=` and legacy `#project-{id}`.
-8. Specs are part of the product: structure/projects/i18n/nav/hero/section changes must update matching files under `specs/` in the same change.
-9. Projects on the site but missing from a CV may stay; do not delete solely for CV mismatch.
-10. Client screenshots: blur/crop org names and personal data (`assets/images/projects/README.md`, tawtheeq spec).
+Project filters, dialogs and gallery interactions use delegation in js/projects.js. Keep copy escaped and use the English, Arabic and German fields documented in specs/i18n.md. The dynamic card helpers addProject, removeProject and updateProject change the in-memory catalog only.
 
-### Add / hide a project
+Theme and locale preferences persist when browser storage is available. The only external font dependency is Google Fonts. Contact actions use mail, telephone, the Clipboard API and Google Maps. No credentials, account system or server-side form are required.
 
-See `specs/editing-projects.md`. Short path: catalog entry + three locale blocks + images if any + `specs/showcase/{id}.md` + showcase README + live table. Hide with `hidden: true`. Text-only edits: locale JSON only.
-
-### Deep links (`js/projects.js` + `netlify.toml`)
-
-- Netlify **302**: `/p/:project` → `/?project=:project` (root URL so CSS/JS resolve). Specs warn against a 200 rewrite without root-absolute assets.
-- Resolver order: pathname `/p/{id}` (local/no-redirect), query `project`, hash `#project-{id}`.
-- After render, `openDeepLinkedProject()` retries focusing `#project-{id}` and re-scrolls after fade-in.
-- **Verified gap vs `specs/architecture.md`:** live `js/*.js` has no `hashchange` or `window.load` deep-link listener, and no `scrollToProjectHash`. Hash-only navigation after first paint is **not confirmed** to re-scroll.
-
-### Other UI workflows
-
-- Theme toggle writes `localStorage.theme` and `data-theme`.
-- One language `<select>` in the header calls `setLanguage`. Mobile menu contains links only.
-- `copyToClipboard` / `openMap` are assigned on `window` from `PortfolioApp`.
-- Card image `onerror` hides the image and shows the icon fallback.
-- Gallery thumbs swap the main card image.
-- External links use `rel="noopener noreferrer"`.
-
----
-
-## 6. Authentication, authorization, integrations
-
-| Concern | Status |
-|---------|--------|
-| AuthN / AuthZ | None. Fully public static site. |
-| Sessions / cookies | None for app logic. Theme/lang in `localStorage` only. |
-| Secrets | None required to run the site. Do not commit credentials. |
-| Third parties | Google Fonts, Font Awesome CDN, Google Maps search URL, LinkedIn, GitHub. |
-| Forms / email API | No contact form. Public contact details are hardcoded in `components/about.html` and `components/contact.html` (not repeated here). |
-| Analytics | **Unverified / not found** in live entrypoints. |
-
-RBAC, Stripe, Firebase, Odoo bus, etc. appear only in portfolio copy about **other** systems.
-
----
-
-## 7. Coding conventions and important paths
-
-- Vanilla JS, globals (`window.I18n`, `PROJECTS_CATALOG`, `PortfolioApp`), no modules on the live path.
-- Escape catalog/i18n strings in card HTML via `escapeHtml()` in `js/projects.js`.
-- Root-absolute asset URLs in catalog and most markup. Hero portrait uses `assets/images/fadi.webp` with `fadi.png` fallback; keep the original PNG.
-- Skill **tags** in `components/skills.html`, hero identity line (except Automation), and experience **dates/company badges** are hardcoded in HTML, not i18n.
-- Design: Phase 1 semantic tokens, Inter / IBM Plex Sans Arabic / JetBrains Mono, light default. Remaining sections keep current structure until later V2 phases.
-- `styles/main.css` is large and still contains older `.skill-card` / `.skill-progress` / `.category-tab` rules unused by current `skills.html`.
-- After `setLanguage()`, `renderProjects()` rebuilds cards; hover listeners bound in `setupHoverEffects()` at init are **not** reattached. **Likely bug; not visually re-verified this pass.**
-- Runtime helpers `window.addProject` / `removeProject` / `updateProject` mutate the in-memory catalog only.
-- `I18n.nextLang` / `cycle` exist; the live picker is a `<select>`, not a cycle button.
-- Lingering unused i18n keys: `nav.linkedin`, `hero.linkedin`, `hero.emailCta`.
-
-When changing the live site, read the matching spec first and update it in the same turn.
-
----
-
-## 8. Limitations and technical debt
-
-- No build, lint, CI, or automated tests in-repo.
-- Dual codebases: live `js/app.js` path vs legacy module app. Easy to edit the wrong files.
-- Live JS still has no `hashchange` deep-link listener after first paint.
-- Remaining About / Experience / Skills / Projects / Contact / Footer layouts are not yet restyled for the V2 section plan.
-- `assets/images/projects/README.md` lists tawtheeq `*.jpg` names; catalog uses `tawtheeq-*.png`.
-- `js/projects.js` comment says `/p/{id}` is a Netlify rewrite to `index.html`; `netlify.toml` actually **302**s to `/?project=`.
-- Several cards have no screenshots (icon only). Missing files fall back to icons.
-- Contact/about fallback HTML is not consistently English before i18n runs.
-- Skill tags and some chrome (chips, dates) stay English in AR/DE.
-- Publish directory is the repo root, so `specs/` and leftover legacy files are deployable unless the host is configured otherwise. **Whether production currently uses Netlify is unverified** beyond `netlify.toml`.
-- CDN fonts/icons: offline or blocked CDNs degrade typography/icons.
-- This document does not replace `specs/`; if they disagree, inspect the live files listed in section 3.
-
----
-
-## 9. Laravel / Odoo checklist (not this repo)
-
-If a task is “fix the Laravel app” or “change an Odoo module”, that code is **not** in this workspace. This site only presents those projects. For portfolio edits, there are no routes, controllers, Eloquent models, Odoo addons, views, or security XML to change.
-
----
-
-## 10. Fast orientation for future work
-
-| Task | Start here |
-|------|------------|
-| Copy / translation | `assets/i18n/{en,ar,de}.json` + `specs/i18n.md` |
-| Project card structure | `js/projects-catalog.js` + `specs/editing-projects.md` |
-| Card markup/behavior | `js/projects.js`, `components/projects.html` |
-| Section layout/copy keys | `components/{section}.html` |
-| Theme/nav/stats/contact JS | `js/app.js` |
-| Deploy/deep links | `netlify.toml`, `index.html` `<base href="/">` |
-| What not to touch | Legacy JS listed in section 3; Maestro; nav LinkedIn |
+Read README.md for preview and regression checks. Update matching specs whenever changing the site.

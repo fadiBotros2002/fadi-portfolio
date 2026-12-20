@@ -32,7 +32,9 @@
     "scrollHint": "Scroll to explore",
     "identityLabel": "Technical focus",
     "identityAutomation": "Automation",
-    "portraitAlt": "Fadi Sameer Botros"
+    "portraitAlt": "Fadi Sameer Botros",
+    "status": "Open to remote work",
+    "summary": "I build Laravel APIs and customize Odoo for the way teams work, from routing kitchen orders to tracking warehouse stock."
   },
   "about": {
     "title": "Profile",
@@ -59,24 +61,30 @@
       "b2": "Delivered cloud file management and electronic document archiving with access control for outgoing/incoming correspondence.",
       "b3": "Shipped a full-stack procurement system covering purchase workflows, quotations, and invoicing end to end.",
       "b4": "Built custom Odoo 19 modules for production restaurant operations — real-time Kitchen Display (OWL + Odoo bus) for live order routing.",
-      "b5": "Extended multi-company POS with thermal/A4 receipts and loyalty REST APIs with automated retry for unreliable links."
+      "b5": "Extended multi-company POS with thermal/A4 receipts and loyalty REST APIs with automated retry for unreliable links.",
+      "b6": "Exposed Odoo 19 POS logic through REST APIs for a separate Next.js frontend and adapted accounting screens to internal workflows.",
+      "date": "Apr 2026 – Present"
     },
     "freelance": {
       "role": "Freelance software developer",
       "b1": "Smart Expense Tracker (Laravel 12, MySQL): service layers, API resources, queues, Firebase notifications.",
-      "b2": "Graduation Management System (PHP, Laravel): academic workflows, document validation, reports."
+      "b2": "Graduation Management System (PHP, Laravel): academic workflows, document validation, reports.",
+      "date": "Feb – Apr 2026"
     },
     "samware": {
       "role": "Junior System Administrator & n8n Automation Specialist",
       "b1": "Data center: hands-on hardware — servers, switches, and storage in production.",
       "b2": "Virtualization: deployed and configured VMware ESXi environments.",
-      "b3": "Automation: n8n monitoring bridge from Proxmox API to Telegram for instant alerts."
+      "b3": "Automation: n8n monitoring bridge from Proxmox API to Telegram for instant alerts.",
+      "date": "Jul – Dec 2025"
     },
     "education": {
       "degree": "B.Sc. Software Engineering",
       "school": "Arab International University (AIU) · Graduated 2025",
       "languages": "<strong>Languages:</strong> Arabic (native) · English (professional) · German (good)"
-    }
+    },
+    "independent": "Freelance",
+    "details": "Responsibilities"
   },
   "skills": {
     "title": "Core skills",
@@ -107,18 +115,34 @@
       "github": "GitHub",
       "featured": "Featured",
       "wip": "In progress",
-      "minorStudent": "Student task"
+      "minorStudent": "Student task",
+      "all": "All",
+      "study": "Case study",
+      "close": "Close",
+      "prev": "Previous image",
+      "next": "Next image",
+      "zoom": "Enlarge image",
+      "challenge": "Challenge",
+      "approach": "Implementation",
+      "result": "Result",
+      "original": "Open full resolution"
     },
     "items": {
       "odoo-food-wms": {
         "title": "Food Distribution WMS",
         "period": "Personal · Odoo 19 Community",
-        "description": "Configured Inventory, Purchase, Sales, and Contacts for food distribution. Warehouse locations, procurement/sales cycles, Lots/traceability, and stock movement reports."
+        "description": "Configured Inventory, Purchase, Sales, and Contacts for food distribution. Warehouse locations, procurement/sales cycles, Lots/traceability, and stock movement reports.",
+        "challenge": "A food distributor needs to know which lot is on which shelf and how it moved between receiving and dispatch.",
+        "result": "The custom stock movement reports connect each lot to its storage locations, so a user can trace a batch through the warehouse.",
+        "approach": "I configured internal storage locations in Odoo 19 Community and linked purchases and sales to inventory. Lot tracking ties each stock move to a specific batch."
       },
       "odoo-kds": {
         "title": "Odoo KDS & POS customizations",
         "period": "ASAS · 2026",
-        "description": "Custom Odoo 19 KDS for production kitchen floors: live order routing over Odoo bus + OWL UI; POS thermal/A4 receipts; multi-company loyalty via REST with retry."
+        "description": "Custom Odoo 19 KDS for production kitchen floors: live order routing over Odoo bus + OWL UI; POS thermal/A4 receipts; multi-company loyalty via REST with retry.",
+        "challenge": "Kitchen staff need to see changes as orders arrive. Meanwhile, an unreliable connection can interrupt loyalty requests across companies.",
+        "result": "Kitchen screens receive updates as orders change. The POS retries interrupted loyalty requests and supports both thermal and A4 receipts.",
+        "approach": "I built the kitchen display with OWL and subscribed it to order changes over Odoo Bus. For the separate Next.js point of sale, I exposed Odoo business logic through REST APIs and added retries for loyalty requests."
       },
       "visionmate": {
         "title": "VisionMate",
@@ -127,13 +151,21 @@
         "links": {
           "video": "Project video (LinkedIn)",
           "texpo": "Damascus International Fair · TEXPO"
-        }
+        },
+        "challenge": "People with visual impairments, volunteers and administrators share a platform but need different permissions. Volunteer tools and donation processing must fit into that model.",
+        "result": "The React volunteer app and FilamentPHP dashboard use distinct roles. The project was selected to represent Arab International University at the Damascus International Fair.",
+        "approach": "I built Laravel REST APIs with separate permissions for users, volunteers and administrators. I integrated Stripe donations and provided a FilamentPHP dashboard for administration."
       },
       "wazefni": {
         "title": "Wazefni",
         "period": "October 2024 – January 2025 · University project",
         "description": "Employment mediation platform: MVC backend for employers and candidates, AI tools, SMTP notifications, and JMeter load testing.",
-        "links": { "video": "Project video (LinkedIn)" }
+        "links": {
+          "video": "Project video (LinkedIn)"
+        },
+        "challenge": "Candidates need help preparing a CV and finding suitable jobs. Employers need to filter applicants and assess their skills.",
+        "result": "Candidates can build an AI-assisted CV and match it to jobs. Employers can filter candidates and use skills tests in the same platform.",
+        "approach": "I built the employer and candidate workflows in Laravel, added SMTP notifications and tested the backend under load with JMeter."
       },
       "tawtheeq": {
         "title": "Tawtheeq",

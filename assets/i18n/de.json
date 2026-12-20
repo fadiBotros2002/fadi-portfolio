@@ -32,7 +32,9 @@
     "scrollHint": "Nach unten scrollen",
     "identityLabel": "Technischer Schwerpunkt",
     "identityAutomation": "Automatisierung",
-    "portraitAlt": "Fadi Sameer Botros"
+    "portraitAlt": "Fadi Sameer Botros",
+    "status": "Offen für Remote-Arbeit",
+    "summary": "Ich entwickle Laravel-APIs und passe Odoo an die Abläufe im Betrieb an, von der Bestellweiterleitung in der Küche bis zur Lagerverwaltung."
   },
   "about": {
     "title": "Profil",
@@ -59,24 +61,30 @@
       "b2": "Cloud-Dateimanagement und elektronische Dokumentenarchivierung mit Zugriffskontrolle für ein-/ausgehende Korrespondenz geliefert.",
       "b3": "Full-Stack-Beschaffungssystem ausgeliefert: Einkaufsprozesse, Angebote und Rechnungsstellung end-to-end.",
       "b4": "Individuelle Odoo-19-Module für produktive Restaurantabläufe — Echtzeit-Kitchen-Display (OWL + Odoo-Bus) für Live-Auftragsrouting.",
-      "b5": "Multi-Company-POS um Thermo-/A4-Belege und Loyalty-REST-APIs mit automatischem Retry bei instabilen Verbindungen erweitert."
+      "b5": "Multi-Company-POS um Thermo-/A4-Belege und Loyalty-REST-APIs mit automatischem Retry bei instabilen Verbindungen erweitert.",
+      "b6": "Über REST-APIs habe ich die Kassenlogik von Odoo 19 mit einem separaten Next.js-Frontend verbunden und Buchhaltungsmasken an interne Abläufe angepasst.",
+      "date": "Apr. 2026 – heute"
     },
     "freelance": {
       "role": "Freelance-Softwareentwickler",
       "b1": "Smart Expense Tracker (Laravel 12, MySQL): Service-Layer, API-Ressourcen, Queues, Firebase-Benachrichtigungen.",
-      "b2": "Graduation Management System (PHP, Laravel): akademische Workflows, Dokumentenprüfung, Berichte."
+      "b2": "Graduation Management System (PHP, Laravel): akademische Workflows, Dokumentenprüfung, Berichte.",
+      "date": "Feb. – Apr. 2026"
     },
     "samware": {
       "role": "Junior-Systemadministrator & n8n-Automatisierungsspezialist",
       "b1": "Rechenzentrum: praktische Hardware — Server, Switches und Storage in Produktion.",
       "b2": "Virtualisierung: VMware-ESXi-Umgebungen bereitgestellt und konfiguriert.",
-      "b3": "Automatisierung: n8n-Monitoring von der Proxmox-API zu Telegram für sofortige Alerts."
+      "b3": "Automatisierung: n8n-Monitoring von der Proxmox-API zu Telegram für sofortige Alerts.",
+      "date": "Juli – Dez. 2025"
     },
     "education": {
       "degree": "B.Sc. Softwaretechnik",
       "school": "Arab International University (AIU) · Abschluss 2025",
       "languages": "<strong>Sprachen:</strong> Arabisch (Muttersprache) · Englisch (professionell) · Deutsch (gut)"
-    }
+    },
+    "independent": "Freiberuflich",
+    "details": "Aufgaben"
   },
   "skills": {
     "title": "Kernkompetenzen",
@@ -107,18 +115,34 @@
       "github": "GitHub",
       "featured": "Hervorgehoben",
       "wip": "In Entwicklung",
-      "minorStudent": "Studentenaufgabe"
+      "minorStudent": "Studentenaufgabe",
+      "all": "Alle",
+      "study": "Fallstudie",
+      "close": "Schließen",
+      "prev": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "zoom": "Bild vergrößern",
+      "challenge": "Aufgabe",
+      "approach": "Umsetzung",
+      "result": "Ergebnis",
+      "original": "Originalgröße öffnen"
     },
     "items": {
       "odoo-food-wms": {
         "title": "Food-Distribution-WMS",
         "period": "Persönlich · Odoo 19 Community",
-        "description": "Inventory, Purchase, Sales und Contacts für Lebensmittelverteilung. Lagerorte, Beschaffungs-/Verkaufszyklen, Lots/Rückverfolgbarkeit und Lagerbewegungsberichte."
+        "description": "Inventory, Purchase, Sales und Contacts für Lebensmittelverteilung. Lagerorte, Beschaffungs-/Verkaufszyklen, Lots/Rückverfolgbarkeit und Lagerbewegungsberichte.",
+        "challenge": "Ein Lebensmittelhändler muss wissen, wo eine Charge liegt und wie sie vom Wareneingang zum Versand gelangt ist.",
+        "result": "Die angepassten Lagerberichte verknüpfen Chargen mit Lagerorten. Damit lässt sich der Weg einer Charge durch das Lager nachvollziehen.",
+        "approach": "Ich habe interne Lagerorte in Odoo 19 Community eingerichtet und Einkauf und Verkauf mit der Lagerverwaltung verbunden. Die Chargenverfolgung ordnet jede Bewegung einer Charge zu."
       },
       "odoo-kds": {
         "title": "Odoo KDS & POS-Anpassungen",
         "period": "ASAS · 2026",
-        "description": "Individuelles Odoo-19-KDS für produktive Küchen: Live-Auftragsrouting über Odoo-Bus + OWL-UI; POS Thermo-/A4-Belege; Multi-Company-Loyalty über REST mit Retry."
+        "description": "Individuelles Odoo-19-KDS für produktive Küchen: Live-Auftragsrouting über Odoo-Bus + OWL-UI; POS Thermo-/A4-Belege; Multi-Company-Loyalty über REST mit Retry.",
+        "challenge": "Die Küche braucht Bestelländerungen sofort. Instabile Verbindungen können gleichzeitig Anfragen an das firmenübergreifende Treueprogramm unterbrechen.",
+        "result": "Die Küche sieht Änderungen in Echtzeit. Die Kasse wiederholt fehlgeschlagene Treueanfragen und druckt Thermobelege oder A4-Rechnungen.",
+        "approach": "Ich habe die Küchenanzeige mit OWL entwickelt und über Odoo Bus an Bestelländerungen angebunden. Für die separate Next.js-Kasse stellte ich die Odoo-Logik über REST bereit und ergänzte Wiederholungsversuche für Treueanfragen."
       },
       "visionmate": {
         "title": "VisionMate",
@@ -127,13 +151,21 @@
         "links": {
           "video": "Projektvideo (LinkedIn)",
           "texpo": "Damaskus-Messe · TEXPO"
-        }
+        },
+        "challenge": "Menschen mit Sehbehinderung, Freiwillige und die Administration brauchen unterschiedliche Zugriffsrechte auf derselben Plattform.",
+        "result": "Die React-Anwendung für Freiwillige und das FilamentPHP-Dashboard nutzen getrennte Rollen. VisionMate vertrat die Arab International University auf der internationalen Messe in Damaskus.",
+        "approach": "Ich entwickelte Laravel-REST-APIs mit eigenen Berechtigungen für jede Rolle, integrierte Stripe für Spenden und erstellte ein FilamentPHP-Dashboard für die Verwaltung."
       },
       "wazefni": {
         "title": "Wazefni",
         "period": "Oktober 2024 – Januar 2025 · Universitätsprojekt",
         "description": "Vermittlungsplattform: MVC-Backend für Arbeitgeber und Kandidaten, KI-Tools, SMTP und JMeter-Lasttests.",
-        "links": { "video": "Projektvideo (LinkedIn)" }
+        "links": {
+          "video": "Projektvideo (LinkedIn)"
+        },
+        "challenge": "Bewerber brauchen Unterstützung beim Lebenslauf und bei der Stellensuche. Unternehmen möchten Bewerbungen filtern und Fähigkeiten prüfen.",
+        "result": "Bewerber können mit KI einen Lebenslauf erstellen und passende Stellen finden. Unternehmen können auf derselben Plattform Kandidaten filtern und Kompetenztests einsetzen.",
+        "approach": "Ich entwickelte die Abläufe für beide Seiten mit Laravel, integrierte SMTP-Benachrichtigungen und testete das Backend unter Last mit JMeter."
       },
       "tawtheeq": {
         "title": "Tawtheeq",

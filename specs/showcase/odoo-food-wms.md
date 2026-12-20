@@ -24,3 +24,7 @@ Odoo 19 Community for food distribution: Inventory, Purchase, Sales, Contacts; i
 ## Edit tips
 
 Keep filenames without spaces. Update i18n `projects.items.odoo-food-wms` in en/ar/de together.
+
+## Case study
+
+The featured dialog uses projects.items.odoo-food-wms.{challenge,approach,result} in all three locales. Keep the existing description, links and gallery intact when updating the story.

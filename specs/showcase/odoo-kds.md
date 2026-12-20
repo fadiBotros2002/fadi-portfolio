@@ -26,3 +26,7 @@ i18n copy emphasizes ownership and production scope (`projects.items.odoo-kds.de
 ## Edit tips
 
 Prefer anonymized UI shots. Keep experience + project copy aligned when scope changes.
+
+## Case study
+
+The featured dialog uses projects.items.odoo-kds.{challenge,approach,result} in all three locales. Keep the existing description, links and gallery intact when updating the story.

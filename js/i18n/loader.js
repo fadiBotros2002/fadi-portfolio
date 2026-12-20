@@ -22,7 +22,7 @@ window.I18n = {
             lang = window.I18N_CONFIG.default;
         }
         if (!this.cache[lang]) {
-            const url = `${window.I18N_CONFIG.basePath}/${lang}.json?v=phase1-mobile5`;
+            const url = `${window.I18N_CONFIG.basePath}/${lang}.json?v=portfolio2`;
             const response = await fetch(url, { cache: 'no-store' });
             if (!response.ok) {
                 throw new Error(`Locale not found: ${url}`);

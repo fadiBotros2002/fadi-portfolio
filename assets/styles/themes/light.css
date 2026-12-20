@@ -1,80 +1,12 @@
-/* Light theme — semantic tokens */
 [data-theme="light"] {
-    color-scheme: light;
-
-    --bg-primary: #f4f7fb;
-    --bg-secondary: #eef3f8;
-    --bg-surface: #ffffff;
-    --bg-elevated: #ffffff;
-    --bg-inverse: #0b1220;
-    --bg-hero: #f7f9fc;
-    --bg-muted: #e8eef5;
-
-    --text-primary: #0f172a;
-    --text-secondary: #334155;
-    --text-tertiary: #475569;
-    --text-muted: #64748b;
-    --text-inverse: #f8fafc;
-    --text-on-accent: #041018;
-
-    --accent: #0369a1;
-    --accent-hover: #075985;
-    --accent-soft: rgba(3, 105, 161, 0.1);
-    --accent-secondary: #6d28d9;
-    --accent-secondary-soft: rgba(109, 40, 217, 0.1);
-
-    --border-primary: #d7e0ea;
-    --border-secondary: #c3d0de;
-    --border-focus: #0369a1;
-
-    --navbar-bg: rgba(244, 247, 251, 0.82);
-    --navbar-text: #334155;
-    --navbar-border: rgba(15, 23, 42, 0.08);
-
-    --card-bg: #ffffff;
-    --card-border: #d7e0ea;
-    --input-bg: #ffffff;
-    --input-border: #c3d0de;
-
-    --button-primary-bg: #0369a1;
-    --button-primary-text: #f8fafc;
-    --button-primary-hover: #075985;
-    --button-secondary-bg: transparent;
-    --button-secondary-text: #0f172a;
-    --button-secondary-border: #c3d0de;
-    --button-secondary-hover: #e8eef5;
-
-    --shadow-color: rgba(15, 23, 42, 0.08);
-    --shadow-hover: rgba(15, 23, 42, 0.12);
-    --grid-line: rgba(15, 23, 42, 0.06);
-    --hero-glow: rgba(3, 105, 161, 0.12);
-
-    --success: #047857;
-    --error: #b91c1c;
-    --warning: #b45309;
-
-    /* Legacy aliases mapped to semantic tokens (no inverted scales) */
-    --color-primary: var(--accent);
-    --color-primary-light: #0284c7;
-    --color-primary-dark: var(--accent-hover);
-    --color-secondary: var(--text-muted);
-    --color-accent: #b45309;
-    --color-success: var(--success);
-    --color-error: var(--error);
-    --color-warning: var(--warning);
-    --color-info: var(--accent);
-    --color-white: #ffffff;
-    --color-gray-50: #f8fafc;
-    --color-gray-100: #f1f5f9;
-    --color-gray-200: #e2e8f0;
-    --color-gray-300: #cbd5e1;
-    --color-gray-400: #94a3b8;
-    --color-gray-500: #64748b;
-    --color-gray-600: #475569;
-    --color-gray-700: #334155;
-    --color-gray-800: #1e293b;
-    --color-gray-900: #0f172a;
-    --gradient-primary: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-    --gradient-secondary: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
-    --gradient-success: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  --bg:#fff;
+  --panel:#f6f7fa;
+  --ink:#10121b;
+  --sub:#535967;
+  --line:#e3e5ec;
+  --accent:#5144dc;
+  --tint:#eeedff;
+  --glow:#e3e3ff;
+  --green:#117651;
+  --shadow:0 12px 36px #2726510c,0 2px 6px #27265108;
 }

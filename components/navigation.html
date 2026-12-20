@@ -12,6 +12,9 @@
                         <a href="#home" class="nav-link" data-i18n="nav.home">Home</a>
                     </li>
                     <li class="nav-item">
+                        <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
                         <a href="#about" class="nav-link" data-i18n="nav.about">Profile</a>
                     </li>
                     <li class="nav-item">
@@ -21,9 +24,6 @@
                         <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
                     </li>
                     <li class="nav-item">
-                        <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
-                    </li>
-                    <li class="nav-item">
                         <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
                     </li>
                 </ul>
@@ -31,11 +31,11 @@
 
             <div class="nav-controls">
                 <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-i18n-aria-label="a11y.themeToDark">
-                    <i class="fas fa-moon theme-icon" aria-hidden="true"></i>
+                    <svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg>
                 </button>
                 <div class="language-picker">
                     <label class="visually-hidden" for="language-select-nav" data-i18n="a11y.language">Choose language</label>
-                    <select id="language-select-nav" class="language-select" aria-label="Choose language" data-i18n-aria-label="a11y.language">
+                    <svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg><span class="locale-code" aria-hidden="true">EN</span><svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg><select id="language-select-nav" class="language-select" aria-label="Choose language" data-i18n-aria-label="a11y.language">
                         <option value="en">English</option>
                         <option value="ar">العربية</option>
                         <option value="de">Deutsch</option>

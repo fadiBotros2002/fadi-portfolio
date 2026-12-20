@@ -1,52 +1,29 @@
 <section id="home" class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-container">
-        <div class="hero-copy">
-            <p class="hero-kicker" data-i18n="hero.kicker">Hi, I'm</p>
-            <p class="hero-name" data-i18n="hero.name">Fadi Botros</p>
-            <p class="hero-role" data-i18n="hero.subtitle">Backend Software Engineer &amp; Odoo Developer</p>
-            <h1 class="hero-title" data-i18n="hero.title">Building systems that make businesses work.</h1>
-            <p class="hero-description" data-i18n="hero.description">
-                I build backend systems, ERP solutions, and workflow automations that connect technology with real business needs.
-            </p>
-            <div class="hero-buttons">
-                <a href="#odoo-projects" class="btn btn-primary">
-                    <span data-i18n="hero.viewProjects">Explore my work</span>
-                    <i class="fas fa-arrow-right hero-cta-icon" aria-hidden="true"></i>
-                </a>
-                <a href="#contact" class="btn btn-secondary">
-                    <span data-i18n="hero.contactMe">Get in touch</span>
-                </a>
-            </div>
-            <p class="hero-identity" data-i18n-aria-label="hero.identityLabel" aria-label="Technical focus">
-                <span>Laravel</span>
-                <span>Odoo</span>
-                <span>REST APIs</span>
-                <span data-i18n="hero.identityAutomation">Automation</span>
-            </p>
-            <p class="hero-meta">
-                <span class="stat-number" data-stat="catalog-count">8</span>
-                <span data-i18n="hero.statProjects">selected projects</span>
-            </p>
-        </div>
-        <figure class="hero-portrait">
-            <picture>
-                <source srcset="/assets/images/fadi.webp" type="image/webp">
-                <img
-                    class="profile-photo"
-                    src="/assets/images/fadi.png"
-                    alt="Fadi Sameer Botros"
-                    data-i18n-alt="hero.portraitAlt"
-                    width="560"
-                    height="560"
-                    decoding="async"
-                    fetchpriority="high"
-                >
-            </picture>
-            <figcaption class="hero-portrait__caption">
-                <span data-i18n="hero.name">Fadi Botros</span>
-                <span data-i18n="hero.subtitle">Backend Software Engineer &amp; Odoo Developer</span>
-            </figcaption>
-        </figure>
+  <div class="container hero-layout">
+    <div class="intro">
+      <div class="meta">
+        <p class="availability" data-i18n="hero.status"></p>
+        <span class="count"><span data-stat="catalog-count"></span> <span data-i18n="hero.statProjects"></span></span>
+      </div>
+      <h1><span data-i18n="hero.name">Fadi Botros</span><span class="dot">.</span></h1>
+      <p class="role" data-i18n="hero.subtitle"></p>
+      <p class="summary" data-i18n="hero.summary"></p>
     </div>
+    <div class="actions">
+      <a href="#odoo-projects" class="btn primary"><span data-i18n="hero.viewProjects"></span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="#contact" class="btn"><svg class="icon envelope" aria-hidden="true"><use href="#i-envelope"/></svg><span data-i18n="hero.contactMe"></span></a>
+    </div>
+    <div class="identity" data-i18n-aria-label="hero.identityLabel">
+      <span><svg class="icon laravel" aria-hidden="true"><use href="#i-laravel"/></svg>Laravel</span><span><svg class="icon odoo" aria-hidden="true"><use href="#i-odoo"/></svg>Odoo</span>
+      <span><svg class="icon code" aria-hidden="true"><use href="#i-code"/></svg>REST APIs</span><span><svg class="icon flow" aria-hidden="true"><use href="#i-flow"/></svg><span data-i18n="hero.identityAutomation"></span></span>
+    </div>
+    <figure class="portrait">
+      <div class="orbit" aria-hidden="true"></div>
+      <picture>
+        <source srcset="/assets/images/fadi.webp" type="image/webp">
+        <img src="/assets/images/fadi.png" alt="Fadi Sameer Botros" data-i18n-alt="hero.portraitAlt" width="960" height="960" fetchpriority="high">
+      </picture>
+      <figcaption><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="about.location"></span><time dir="ltr"></time></figcaption>
+    </figure>
+  </div>
 </section>

@@ -1,5 +1,5 @@
 /** Deep links for CV / sharing
- *  Preferred: /p/{catalog-id}  (Netlify rewrite → index.html)
+ *  Preferred: /p/{catalog-id}  (Netlify 302 → query)
  *  Also:     ?project={catalog-id}
  *  Legacy:   #project-{catalog-id}
  */
@@ -14,6 +14,7 @@ function escapeHtml(value) {
 }
 
 function getDeepLinkedProjectId() {
+    if (location.hash.startsWith("#project-")) return location.hash.slice(9);
     const pathMatch = window.location.pathname.match(/\/p\/([^/]+)\/?$/);
     if (pathMatch) {
         try {
@@ -26,193 +27,176 @@ function getDeepLinkedProjectId() {
     const fromQuery = new URLSearchParams(window.location.search).get('project');
     if (fromQuery) return fromQuery.trim();
 
-    const hash = window.location.hash || '';
-    if (hash.startsWith('#project-')) return hash.slice('#project-'.length);
 
     return null;
 }
 
-function focusProjectCard(projectId) {
-    if (!projectId) return false;
+const icon = name => `<svg class="icon ${name}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const label = key => escapeHtml(I18n.t('projects.ui.' + key));
+const imagesOf = project => [...new Set([project.image, ...(project.gallery || [])].filter(Boolean))];
 
-    const el = document.getElementById(`project-${projectId}`);
-    if (!el) return false;
+function filterProjects(group) {
+    document.querySelectorAll('[data-filter]').forEach(button => {
+        button.setAttribute('aria-pressed', button.dataset.filter === group);
+    });
+    document.querySelector('#odooProjectsGrid').hidden = group === 'software';
+    document.querySelector('#projectsGrid').hidden = group === 'odoo';
+}
 
-    el.style.opacity = '1';
-    el.style.transform = 'none';
-
-    const navOffset = 88;
-    const top = el.getBoundingClientRect().top + window.pageYOffset - navOffset;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
-
-    el.classList.add('project-card--focus');
-    window.clearTimeout(window.__projectFocusTimer);
-    window.__projectFocusTimer = window.setTimeout(() => {
-        el.classList.remove('project-card--focus');
-    }, 2800);
-
+function focusProjectCard(id) {
+    const card = document.getElementById('project-' + id);
+    if (!card) return false;
+    if (card.parentElement.hidden) filterProjects('all');
+    card.focus({preventScroll: true});
+    card.scrollIntoView({behavior: 'instant', block: 'start'});
+    document.querySelector('.project.highlight')?.classList.remove('highlight');
+    card.classList.add('highlight');
+    setTimeout(() => card.classList.remove('highlight'), 2600);
     return true;
 }
 
-/** Call after projects are in the DOM and the page has settled. */
 function openDeepLinkedProject() {
-    const projectId = getDeepLinkedProjectId();
-    if (!projectId) return;
-
-    try {
-        if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
-        }
-    } catch (e) {
-        /* ignore */
-    }
-
-    let tries = 0;
-    const maxTries = 50;
-
-    const tick = () => {
-        tries += 1;
-        if (focusProjectCard(projectId)) {
-            window.setTimeout(() => focusProjectCard(projectId), 200);
-            window.setTimeout(() => focusProjectCard(projectId), 600);
-            return;
-        }
-        if (tries < maxTries) {
-            window.setTimeout(tick, 80);
-        }
-    };
-
-    tick();
+    const id = getDeepLinkedProjectId();
+    if (id) focusProjectCard(id);
 }
 
-function renderProjectLinkRows(project) {
-    const rows = project.links && Array.isArray(project.links.rows) ? project.links.rows : [];
-    const base = `projects.items.${project.id}.links`;
-
-    return rows
-        .filter((r) => r && r.href)
-        .map((row) => {
-            const label = escapeHtml(window.I18n.t(`${base}.${row.labelKey}`));
-            const href = escapeHtml(row.href);
-            const icon = escapeHtml(row.icon || 'fab fa-linkedin');
-            const extra = row.btnClass ? ` ${escapeHtml(row.btnClass)}` : ' btn-small btn-linkedin';
-            return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="btn${extra}"><i class="${icon}" aria-hidden="true"></i><span>${label}</span></a>`;
-        })
-        .join('');
+function linksFor(project) {
+    const links = (project.links?.rows || []).filter(r => r.href).map(r => [
+        r.href, escapeHtml(I18n.t('projects.items.' + project.id + '.links.' + r.labelKey))
+    ]);
+    if (project.links?.github) links.push([project.links.github, label('github')]);
+    return links.map(([url, text]) =>
+        `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${text} ${icon('external')}</a>`).join('');
 }
 
-function renderProjectGallery(project, copy) {
-    const images = Array.isArray(project.gallery) ? project.gallery.filter(Boolean) : [];
-    if (!images.length) return '';
-
-    const title = escapeHtml(copy.title || '');
-    return `<div class="project-gallery" role="group" aria-label="${title}">
-        ${images
-            .map(
-                (src, index) =>
-                    `<button type="button" class="project-gallery__thumb${index === 0 ? ' is-active' : ''}" data-src="${escapeHtml(src)}" aria-label="${title} — ${index + 1}">
-                <img src="${escapeHtml(src)}" alt="" loading="lazy" onerror="this.closest('button')?.remove()">
-            </button>`
-            )
-            .join('')}
+function gallery(project, title, index = 0, expanded = false) {
+    const images = imagesOf(project);
+    const art = {visionmate:'eye', wazefni:'toolbox', 'civil-registry':'database', 'smart-expense':'php'};
+    const fallback = `<span class="art">${icon(art[project.id] || 'cubes')}${title}</span>`;
+    if (!images.length) return project.featured ? `<button class="stage" data-open>${fallback}</button>` : '';
+    const src = escapeHtml(images[index]);
+    const preview = `<img class="screen" src="${src}" alt="${title} · ${index+1}" loading="lazy">${fallback}`;
+    return `<div class="gallery" data-index="${index}" role="group" aria-label="${title}">
+        ${expanded ? `<a class="stage" href="${src}" target="_blank" rel="noopener noreferrer" aria-label="${label('original')}">${preview}${icon('external')}</a>`
+          : `<button class="stage" data-open aria-label="${label('zoom')} · ${title}">${preview}${icon('expand')}</button>`}
+        ${images.length < 2 ? '' : `<div class="strip">
+          <button data-step="-1" aria-label="${label('prev')}">${icon('arrow')}</button>
+          <div class="thumbs">${images.map((url,i) => `<button data-slide="${i}" aria-pressed="${i === index}" aria-label="${title} · ${i+1}"><img loading="lazy" src="${escapeHtml(url)}" alt=""></button>`).join('')}</div>
+          <span dir="ltr" aria-live="polite">${index+1} / ${images.length}</span>
+          <button data-step="1" aria-label="${label('next')}">${icon('arrow')}</button>
+        </div>`}
     </div>`;
 }
 
-function bindProjectGallery(root) {
-    const scope = root || document;
-    scope.querySelectorAll('.project-gallery__thumb').forEach((thumb) => {
-        thumb.addEventListener('click', () => {
-            const card = thumb.closest('.project-card');
-            const mainImg = card && card.querySelector('.project-image > img');
-            if (!mainImg || !thumb.dataset.src) return;
-
-            mainImg.src = thumb.dataset.src;
-            card.querySelectorAll('.project-gallery__thumb').forEach((btn) => btn.classList.remove('is-active'));
-            thumb.classList.add('is-active');
-        });
-    });
+function projectCardHtml(project) {
+    const id = escapeHtml(project.id);
+    const copy = I18n.data.projects.items[project.id] || {};
+    const title = escapeHtml(copy.title || project.id);
+    const badges = ['featured','wip','minor'].filter(key => project[key])
+        .map(key => `<b>${label(key === 'minor' ? 'minorStudent' : key)}</b>`).join('');
+    return `<article id="project-${id}" data-project="${id}" tabindex="-1" class="project ${project.featured ? 'featured' : ''}">
+        ${gallery(project,title)}
+        <div class="body">
+            <div class="period">${badges}<span>${escapeHtml(copy.period)}</span></div>
+            <h3>${title}</h3>
+            <p>${escapeHtml(copy.description)}</p>
+            <div class="tag-cloud">${project.technologies.map(t => `<span dir="auto">${escapeHtml(t)}</span>`).join('')}</div>
+            <div class="links">
+                ${project.featured ? `<button data-open>${label('study')} ${icon('arrow')}</button>` : ''}
+                ${linksFor(project)}
+            </div>
+        </div>
+    </article>`;
 }
 
-function projectCardHtml(project, ui) {
-    const copy = window.I18n.data.projects.items[project.id] || {};
-    const title = escapeHtml(copy.title || '');
-    const periodText = escapeHtml(copy.period || '');
-    const description = escapeHtml(copy.description || '');
-    const projectId = escapeHtml(project.id);
-    const hasImage = Boolean(project.image);
-    const imageBlock = hasImage
-        ? `<img src="${escapeHtml(project.image)}" alt="${title}" onerror="this.style.display='none'; this.nextElementSibling.classList.add('project-icon--visible');">`
-        : '';
+function showStudy(project, index) {
+    const dialog = document.querySelector('#study');
+    const copy = I18n.data.projects.items[project.id] || {};
+    const title = escapeHtml(copy.title || project.id);
+    dialog.dataset.project = project.id;
+    dialog.innerHTML = `<header><h2 id="study-title">${title}</h2>
+      <button autofocus aria-label="${label('close')}" data-close>${icon('close')}</button></header>
+      ${imagesOf(project).length ? gallery(project,title,index,true) : ''}
+      <div class="body">
+        ${['challenge','approach','result'].map(key => {
+            const text = copy[key] || (key === 'approach' ? copy.description : '');
+            return text ? `<h3>${label(key)}</h3><p>${escapeHtml(text)}</p>` : '';
+        }).join('')}
+        <div class="links">${linksFor(project)}</div>
+      </div>`;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+}
 
-    const iconBlock = `<div class="project-icon ${hasImage ? '' : 'project-icon--visible'}"><i class="${escapeHtml(project.icon)}"></i></div>`;
+function moveSlide(root, step, absolute) {
+    const project = PROJECTS_CATALOG.find(p => p.id === root.dataset.project);
+    const images = imagesOf(project);
+    const gallery = root.querySelector('.gallery');
+    const index = absolute ?? (Number(gallery.dataset.index) + step + images.length) % images.length;
+    gallery.dataset.index = index;
+    const screen = gallery.querySelector('.screen');
+    screen.hidden = false;
+    screen.src = images[index];
+    screen.alt = gallery.getAttribute('aria-label') + ' · ' + (index + 1);
+    if (screen.parentElement.matches('a')) screen.parentElement.href = images[index];
+    gallery.querySelectorAll('[data-slide]').forEach((btn,i) => btn.setAttribute('aria-pressed', i === index));
+    gallery.querySelector('[aria-live]').textContent = (index + 1) + ' / ' + images.length;
+}
 
-    const period = periodText ? `<p class="project-period">${periodText}</p>` : '';
-    const galleryBlock = renderProjectGallery(project, copy);
-
-    const badges = [
-        project.featured ? `<div class="featured-badge">${escapeHtml(ui.featured)}</div>` : '',
-        project.wip ? `<div class="wip-badge">${escapeHtml(ui.wip)}</div>` : '',
-        project.minor ? `<div class="minor-badge">${escapeHtml(ui.minorStudent)}</div>` : ''
-    ]
-        .filter(Boolean)
-        .join('');
-
-    const rowButtons = renderProjectLinkRows(project);
-    const githubBtn =
-        project.links && project.links.github
-            ? `<a href="${escapeHtml(project.links.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-outline"><i class="fab fa-github" aria-hidden="true"></i><span>${escapeHtml(ui.github)}</span></a>`
-            : '';
-    const linksBlock =
-        rowButtons || githubBtn
-            ? `<div class="project-links project-links--wrap">
-                    ${rowButtons}
-                    ${githubBtn}
-                </div>`
-            : '';
-
-    return `
-        <div class="project-card ${project.featured ? 'featured' : ''}" id="project-${projectId}" data-project-id="${projectId}">
-            <div class="project-image ${hasImage ? '' : 'project-image--placeholder'}">
-                ${imageBlock}
-                ${iconBlock}
-                ${badges}
-            </div>
-            <div class="project-content">
-                <h3>${title}</h3>
-                ${period}
-                <p>${description}</p>
-                ${galleryBlock}
-                <div class="project-tech">
-                    ${project.technologies.map((tech) => `<span class="tech-tag">${escapeHtml(tech)}</span>`).join('')}
-                </div>
-                ${linksBlock}
-            </div>
-        </div>`;
+function setupProjects() {
+    const section = document.querySelector('#projects');
+    const dialog = section.querySelector('dialog');
+    section.addEventListener('error', event => {
+        if (event.target.matches('.screen')) event.target.hidden = true;
+    }, true);
+    section.addEventListener('click', event => {
+        if (event.target === dialog) {
+            const r = dialog.getBoundingClientRect();
+            if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+        }
+        const button = event.target.closest('button');
+        if (!button) return;
+        const root = button.closest('[data-project]');
+        const data = button.dataset;
+        if ('filter' in data) filterProjects(data.filter);
+        if ('close' in data) dialog.close();
+        if ('step' in data) moveSlide(root, Number(data.step));
+        if ('slide' in data) moveSlide(root, 0, Number(data.slide));
+        if ('open' in data) showStudy(PROJECTS_CATALOG.find(p => p.id === root.dataset.project),
+            Number(root.querySelector('.gallery')?.dataset.index || 0));
+    });
+    const direction = () => document.dir === 'rtl' ? -1 : 1;
+    section.addEventListener('keydown', event => {
+        const root = event.target.closest('[data-project]');
+        if (!root?.querySelector('.strip') || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        moveSlide(root, direction() * (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    let start;
+    section.addEventListener('touchstart', event => {
+        start = event.touches.length === 1 && event.target.closest('.stage') ? event.touches[0] : null;
+    }, {passive:true});
+    section.addEventListener('touchend', event => {
+        const root = event.target.closest('[data-project]');
+        if (!start || !root?.querySelector('.strip')) return;
+        const dx = start.clientX - event.changedTouches[0].clientX;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(start.clientY - event.changedTouches[0].clientY)) {
+            moveSlide(root, direction() * Math.sign(dx));
+        }
+        start = null;
+    }, {passive:true});
 }
 
 function visibleProjectsByGroup(group) {
-    return PROJECTS_CATALOG.filter(
-        (project) => !project.hidden && (project.group || 'software') === group
-    );
-}
-
-function fillProjectsGrid(gridId, group, ui) {
-    const grid = document.getElementById(gridId);
-    if (!grid) return;
-
-    const list = visibleProjectsByGroup(group);
-    grid.innerHTML = list.map((project) => projectCardHtml(project, ui)).join('');
-    bindProjectGallery(grid);
+    return PROJECTS_CATALOG.filter(p => !p.hidden && (p.group || 'software') === group);
 }
 
 function renderProjects() {
-    if (!window.I18n.data.projects) return;
-
-    const ui = window.I18n.data.projects.ui;
-    fillProjectsGrid('odooProjectsGrid', 'odoo', ui);
-    fillProjectsGrid('projectsGrid', 'software', ui);
+    for (const [id, group] of [['odooProjectsGrid','odoo'],['projectsGrid','software']]) {
+        document.getElementById(id).innerHTML = visibleProjectsByGroup(group).map(projectCardHtml).join('');
+    }
+    window.portfolioAppInstance?.setupCatalogCount();
 }
-
 window.addProject = function (newProject) {
     PROJECTS_CATALOG.push(newProject);
     renderProjects();

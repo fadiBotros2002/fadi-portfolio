@@ -21,3 +21,7 @@ Employment mediation: AI-assisted CV building, job matching, employer candidate 
 ## Edit tips
 
 Keep LinkedIn URL in catalog; keep copy in `projects.items.wazefni` (en/ar/de).
+
+## Case study
+
+The featured dialog uses projects.items.wazefni.{challenge,approach,result} in all three locales. Keep the existing description, links and gallery intact when updating the story.

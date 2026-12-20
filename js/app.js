@@ -20,36 +20,34 @@ class PortfolioApp {
         const currentLang = this.getCurrentLanguage();
         await window.I18n.load(currentLang);
 
-        const storedTheme = localStorage.getItem('theme');
-        const currentTheme = storedTheme === 'dark' || storedTheme === 'light'
-            ? storedTheme
-            : CONFIG.DEFAULT_THEME;
-        this.setTheme(currentTheme);
-
-        const deepLink = typeof getDeepLinkedProjectId === 'function' && getDeepLinkedProjectId();
-        if (deepLink) {
-            try {
-                if ('scrollRestoration' in history) {
-                    history.scrollRestoration = 'manual';
-                }
-            } catch (e) {
-                /* ignore */
-            }
-        }
-
+        this.setTheme(this.getCurrentTheme());
         this.applyTranslations();
+        renderProjects();
         this.setupEventListeners();
-        this.setupCatalogCount();
         this.setupContactActions();
-
-        if (typeof renderProjects === 'function') {
-            renderProjects();
-        }
-
-        if (typeof openDeepLinkedProject === 'function') {
-            await new Promise((r) => window.setTimeout(r, 50));
-            openDeepLinkedProject();
-        }
+        setupProjects();
+        const clock = document.querySelector('.portrait time');
+        const tick = () => {
+            clock.textContent = new Intl.DateTimeFormat(I18n.lang, {
+                timeZone: 'Asia/Damascus', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+            }).format(new Date());
+        };
+        tick();
+        setInterval(tick, 1000 * 15);
+        document.addEventListener('languagechange', tick);
+        const navigate = () => {
+            if (location.hash && !location.hash.startsWith('#project-')) {
+                document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
+            } else openDeepLinkedProject();
+        };
+        window.addEventListener('hashchange', () => {
+            if (location.hash.startsWith('#project-')) openDeepLinkedProject();
+        });
+        navigate();
+        const initialHash = location.hash;
+        const initialY = scrollY;
+        await document.fonts.ready;
+        if (initialHash === location.hash && Math.abs(scrollY - initialY) < 2) navigate();
     }
 
     applyTranslations() {
@@ -61,7 +59,10 @@ class PortfolioApp {
 
     setupEventListeners() {
         this.setupMobileNav();
-        this.setupSmoothScrolling();
+        document.addEventListener('click', event => {
+            if (this.isMobileNavOpen() && !event.target.closest('.nav-toggle')) this.setMobileNavOpen(false);
+            if (event.target.closest('a[href="#odoo-projects"]')) filterProjects('all');
+        });
         this.setupActiveNavigation();
         this.setupThemeToggle();
         this.setupLanguagePicker();
@@ -110,19 +111,6 @@ class PortfolioApp {
         }
     }
 
-    setupSmoothScrolling() {
-        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-            anchor.addEventListener('click', (event) => {
-                const target = anchor.getAttribute('href');
-                if (!target || target === '#') return;
-                const element = document.querySelector(target);
-                if (!element) return;
-                event.preventDefault();
-                this.smoothScroll(target);
-            });
-        });
-    }
-
     setupActiveNavigation() {
         const sections = document.querySelectorAll('main section[id]');
         const navLinks = document.querySelectorAll('.nav-link');
@@ -130,12 +118,13 @@ class PortfolioApp {
         const update = () => {
             let current = '';
             sections.forEach((section) => {
-                const sectionTop = section.offsetTop;
+                const sectionTop = section.getBoundingClientRect().top + scrollY;
                 if (window.pageYOffset >= sectionTop - 120) {
                     current = section.getAttribute('id');
                 }
             });
 
+            if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = 'contact';
             navLinks.forEach((link) => {
                 const href = link.getAttribute('href') || '';
                 const isActive = href.slice(1) === current;
@@ -158,7 +147,7 @@ class PortfolioApp {
                 ? PROJECTS_CATALOG.filter((p) => !p.hidden).length
                 : 0;
 
-        document.querySelectorAll('.stat-number[data-stat="catalog-count"]').forEach((stat) => {
+        document.querySelectorAll('[data-stat="catalog-count"]').forEach((stat) => {
             stat.textContent = String(catalogCount);
             stat.setAttribute('data-target', String(catalogCount));
         });
@@ -180,12 +169,12 @@ class PortfolioApp {
             select.addEventListener('change', async (event) => {
                 const lang = event.target.value;
                 await this.setLanguage(lang);
-                this.syncLanguageSelects(lang);
             });
         });
     }
 
     syncLanguageSelects(lang) {
+        document.querySelector('.locale-code').textContent = lang.toUpperCase();
         document.querySelectorAll('.language-select').forEach((select) => {
             if (select.value !== lang) {
                 select.value = lang;
@@ -194,13 +183,20 @@ class PortfolioApp {
     }
 
     getCurrentLanguage() {
-        return localStorage.getItem('language') || window.I18N_CONFIG.default;
+        return document.documentElement.lang;
     }
 
     async setLanguage(lang) {
-        await window.I18n.load(lang);
-        localStorage.setItem('language', lang);
-        this.syncLanguageSelects(lang);
+        const picker = document.querySelector('.language-select');
+        picker.disabled = true;
+        try {
+            await window.I18n.load(lang);
+        } finally {
+            picker.disabled = false;
+            this.syncLanguageSelects(I18n.lang);
+        }
+        try { localStorage.setItem('language', lang); } catch {}
+        document.dispatchEvent(new Event('languagechange'));
         this.applyTranslations();
         if (typeof renderProjects === 'function') {
             renderProjects();
@@ -208,25 +204,16 @@ class PortfolioApp {
     }
 
     getCurrentTheme() {
-        return document.documentElement.getAttribute('data-theme')
-            || localStorage.getItem('theme')
-            || CONFIG.DEFAULT_THEME;
+        return document.documentElement.getAttribute('data-theme') || CONFIG.DEFAULT_THEME;
     }
 
     setTheme(theme) {
         const next = theme === 'dark' ? 'dark' : 'light';
-        localStorage.setItem('theme', next);
+        try { localStorage.setItem('theme', next); } catch {}
         document.documentElement.setAttribute('data-theme', next);
         document.documentElement.style.colorScheme = next;
-        this.updateThemeToggle(next);
-        this.syncMetaThemeColor(next);
-    }
-
-    updateThemeToggle(theme) {
-        document.querySelectorAll('.theme-toggle i').forEach((icon) => {
-            icon.className = theme === 'dark' ? 'fas fa-sun theme-icon' : 'fas fa-moon theme-icon';
-        });
         this.syncChromeLabels();
+        this.syncMetaThemeColor(next);
     }
 
     syncChromeLabels() {
@@ -248,7 +235,7 @@ class PortfolioApp {
     syncMetaThemeColor(theme) {
         const meta = document.querySelector('meta[name="theme-color"]');
         if (!meta) return;
-        meta.setAttribute('content', theme === 'dark' ? '#090e17' : '#f4f7fb');
+        meta.setAttribute('content', theme === 'dark' ? '#0b0c10' : '#ffffff');
     }
 
     showNotification(message, type = 'info') {
@@ -297,27 +284,17 @@ class PortfolioApp {
         }, 4000);
     }
 
-    smoothScroll(target) {
-        const element = document.querySelector(target);
-        if (!element) return;
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        element.scrollIntoView({
-            behavior: reduceMotion ? 'auto' : 'smooth',
-            block: 'start'
-        });
-    }
-
     setupContactActions() {
-        window.copyToClipboard = (text) => {
+        window.copyToClipboard = async (text) => {
             const copied = window.I18n.t('contact.copied') || 'Copied to clipboard';
             const failed = window.I18n.t('contact.copyFailed') || 'Copy failed — please copy manually';
-            navigator.clipboard.writeText(text).then(() => {
+            try {
+                await navigator.clipboard.writeText(text);
                 this.showNotification(copied, 'success');
-            }).catch(() => {
+            } catch {
                 this.showNotification(failed, 'error');
-            });
+            }
         };
-
         window.openMap = () => {
             window.open('https://maps.google.com/?q=Damascus,Syria', '_blank', 'noopener,noreferrer');
         };
