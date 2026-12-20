@@ -331,7 +331,8 @@ body {
     background-color: var(--bg-secondary);
     border-color: var(--border-secondary);
     color: var(--text-primary);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2394a3b8' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+    background-image: none;
+    background-repeat: no-repeat;
 }
 
 .hamburger {
@@ -2451,7 +2452,7 @@ section {
     .hero-title {
         font-size: var(--font-size-3xl);
         word-break: normal;
-        overflow-wrap: normal;
+        overflow-wrap: break-word;
         hyphens: manual;
     }
 
@@ -2465,13 +2466,14 @@ section {
     }
 
     .hero-buttons {
-        justify-content: stretch;
+        justify-content: flex-start;
         flex-direction: column;
         align-items: stretch;
     }
 
     .hero-buttons .btn {
         width: 100%;
+        flex: none;
         justify-content: center;
     }
 
@@ -2799,7 +2801,7 @@ section {
 .theme-toggle,
 .nav-toggle,
 .language-select {
-    min-height: 2.35rem;
+    min-height: 44px;
     border: 1px solid var(--border-primary);
     border-radius: var(--radius-md);
     background: var(--bg-surface);
@@ -2808,8 +2810,8 @@ section {
 
 .theme-toggle,
 .nav-toggle {
-    width: 2.35rem;
-    height: 2.35rem;
+    width: 44px;
+    height: 44px;
     padding: 0;
     display: inline-flex;
     align-items: center;
@@ -2829,18 +2831,35 @@ section {
     color: var(--text-primary);
 }
 
-.language-select {
-    min-width: 7.5rem;
+.navbar .language-select,
+[data-theme="dark"] .navbar .language-select {
+    height: 44px;
+    min-width: 7.75rem;
+    max-width: none;
     padding-block: 0;
-    padding-inline: 0.7rem 1.8rem;
-    background-position: right 0.65rem center;
+    padding-inline: 0.7rem 1.75rem;
     border-radius: var(--radius-md);
+    font-size: 0.9rem;
     font-weight: 500;
+    appearance: auto;
+    -webkit-appearance: auto;
+    background-color: var(--bg-surface);
+    background-image: none;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: var(--text-primary);
 }
 
-html[dir="rtl"] .language-select {
-    background-position: left 0.65rem center;
-    padding-inline: 1.8rem 0.7rem;
+html[dir="rtl"] .navbar .language-select {
+    min-width: 8.25rem;
+    padding-inline: 0.7rem 1.75rem;
+}
+
+.navbar .language-select:hover,
+[data-theme="dark"] .navbar .language-select:hover {
+    background-color: var(--bg-muted);
+    background-image: none;
+    background-repeat: no-repeat;
 }
 
 .language-select:focus,
@@ -2877,8 +2896,9 @@ html[dir="rtl"] .language-select {
 }
 
 .hero {
+    display: block;
     min-height: auto;
-    padding-block: 4.75rem 3.5rem;
+    padding-block: 2.25rem 3rem;
     padding-inline: 0;
     color: var(--text-primary);
     background: var(--bg-hero);
@@ -3015,8 +3035,11 @@ html[lang="ar"] .hero .hero-title {
 }
 
 .hero-buttons .btn {
-    min-height: 2.75rem;
+    flex: none;
+    min-height: 48px;
+    height: auto;
     padding: 0.7rem 1.15rem;
+    line-height: 1.2;
 }
 
 .hero-cta-icon {
@@ -3265,7 +3288,7 @@ body.nav-open {
 
 @media (max-width: 900px) {
     .hero {
-        padding-block: 4.5rem 2.25rem;
+        padding-block: 1.35rem 2rem;
     }
 
     .hero-copy {
@@ -3300,17 +3323,26 @@ body.nav-open {
     .hero-portrait { grid-area: portrait; }
 
     .hero-name {
-        font-size: 1.55rem;
+        font-size: clamp(1.45rem, 4.8vw, 1.7rem);
+    }
+
+    .hero-role {
+        font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+        line-height: 1.35;
+        max-width: 16rem;
     }
 
     .hero .hero-title {
-        margin-block-start: 0.7rem;
+        margin-block-start: 0.85rem;
         max-width: none;
-        font-size: clamp(1.7rem, 4.6vw, 2.15rem);
+        font-size: clamp(1.65rem, 5.4vw, 2.05rem);
+        overflow-wrap: break-word;
+        hyphens: manual;
+        word-break: normal;
     }
 
     .hero-portrait {
-        width: 8.75rem;
+        width: 7.5rem;
         justify-self: end;
         align-self: center;
     }
@@ -3336,47 +3368,35 @@ body.nav-open {
     }
 
     .language-select {
-        min-width: 6.6rem;
-        font-size: 0.8rem;
+        min-width: 7.5rem;
+        max-width: none;
+        font-size: 0.875rem;
     }
 
     .hero-container {
-        grid-template-columns: minmax(0, 1fr) 6.75rem;
+        grid-template-columns: minmax(0, 1fr) 7.25rem;
         padding-inline: var(--spacing-4);
     }
 
-    .hero-kicker {
-        font-size: 0.88rem;
-    }
-
-    .hero-name {
-        font-size: 1.4rem;
-    }
-
-    .hero-role {
-        font-size: 0.95rem;
-    }
-
-    .hero .hero-title {
-        font-size: 1.7rem;
-        line-height: 1.2;
-    }
-
     .hero-description {
-        font-size: 0.98rem;
+        font-size: 1rem;
+        line-height: 1.6;
     }
 
     .hero-buttons {
         width: 100%;
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .hero-buttons .btn {
-        flex: 1 1 9.5rem;
+        width: 100%;
+        flex: none;
         justify-content: center;
     }
 
     .hero-portrait {
-        width: 6.75rem;
+        width: 7.25rem;
     }
 }
 
@@ -3386,12 +3406,17 @@ body.nav-open {
     }
 
     .language-select {
-        min-width: 5.8rem;
-        font-size: 0.75rem;
+        min-width: 7.15rem;
+        max-width: none;
+        font-size: 0.85rem;
     }
 
-    .hero .hero-title {
-        font-size: 1.55rem;
+    .hero-container {
+        grid-template-columns: minmax(0, 1fr) 6.5rem;
+    }
+
+    .hero-portrait {
+        width: 6.5rem;
     }
 }
 

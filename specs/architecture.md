@@ -34,7 +34,7 @@ Navigation sits outside `<main>`.
 ## Navigation
 
 `components/navigation.html`: wordmark **FB** + Fadi Botros; Home, Profile, Experience, Skills, Projects, Contact.  
-One theme toggle and one language `<select>` live in the header on all breakpoints. The mobile panel contains links only.  
+One theme toggle and one language `<select>` live in the header on all breakpoints. The select uses the native control so English, Arabic, and German labels stay readable. The mobile panel contains links only.  
 Hamburger is a `<button>` with `aria-expanded` / `aria-controls`.  
 **No LinkedIn item in the top bar** — LinkedIn stays on the about card and contact only (not in the hero CTA row).
 
@@ -43,7 +43,8 @@ Hamburger is a `<button>` with `aria-expanded` / `aria-controls`.
 - Copy keys: `hero.kicker`, `hero.name`, `hero.title`, `hero.subtitle`, `hero.description`, `hero.viewProjects`, `hero.contactMe`
 - Portrait: `assets/images/fadi.webp` with `fadi.png` fallback. Keep the original PNG. Desktop caption repeats name + role.
 - Identity line (hardcoded except Automation): Laravel, Odoo, REST APIs, `hero.identityAutomation`
-- Component and locale fetches use `cache: 'no-store'` so updated HTML/JSON is not served from a stale browser cache.
+- Component and locale fetches use `cache: 'no-store'`. CSS/JS URLs include a version query so updated assets are not served from a stale browser cache.
+- Mobile hero CTAs keep a 48px min-height and stack full-width; heading sizes use `clamp()`. Header language, theme, and menu controls keep 44px touch targets.
 - No typewriter, floating icons, count-up, or scroll parallax
 
 ## Hero stats
