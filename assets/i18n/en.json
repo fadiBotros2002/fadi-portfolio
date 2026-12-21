@@ -6,7 +6,8 @@
     "menuClose": "Close menu",
     "themeToDark": "Switch to dark theme",
     "themeToLight": "Switch to light theme",
-    "language": "Choose language"
+    "language": "Choose language",
+    "backToTop": "Back to top"
   },
   "nav": {
     "home": "Home",
@@ -15,7 +16,8 @@
     "skills": "Skills",
     "projects": "Projects",
     "linkedin": "LinkedIn",
-    "contact": "Contact"
+    "contact": "Contact",
+    "architecture": "Architecture"
   },
   "hero": {
     "kicker": "Hi, I'm",
@@ -34,7 +36,9 @@
     "identityAutomation": "Automation",
     "portraitAlt": "Fadi Sameer Botros",
     "status": "Open to remote work",
-    "summary": "I build Laravel APIs and customize Odoo for the way teams work, from routing kitchen orders to tracking warehouse stock."
+    "summary": "I build Laravel APIs and customize Odoo for the way teams work, from routing kitchen orders to tracking warehouse stock.",
+    "line1": "Engineering systems.",
+    "line2": "Simplifying complexity."
   },
   "about": {
     "title": "Profile",
@@ -50,7 +54,8 @@
     "factLangValue": "Arabic · English · German",
     "h1": "Odoo 19 Community · Python · XML · OWL",
     "h2": "Laravel · FilamentPHP · REST APIs · Queues · RBAC",
-    "h3": "MySQL & PostgreSQL · PHPUnit · JMeter · K6 · Playwright"
+    "h3": "MySQL & PostgreSQL · PHPUnit · JMeter · K6 · Playwright",
+    "kicker": "Profile"
   },
   "experience": {
     "title": "Work experience",
@@ -84,11 +89,12 @@
       "languages": "<strong>Languages:</strong> Arabic (native) · English (professional) · German (good)"
     },
     "independent": "Freelance",
-    "details": "Responsibilities"
+    "details": "Responsibilities",
+    "kicker": "Career"
   },
   "skills": {
     "title": "Core skills",
-    "lead": "Skill groups aligned with my CV—no decorative percentage bars.",
+    "lead": "Capabilities grouped by the work they support. No percentage bars.",
     "g1Title": "Backend & APIs",
     "g1Hint": "Application and API layers",
     "g2Title": "ERP & automation",
@@ -97,12 +103,27 @@
     "gFrontendHint": "UI layers I ship with",
     "g3Title": "Databases",
     "g3Hint": "Reliability and ORM tuning",
-    "gInfraTitle": "DevOps & infrastructure",
-    "gInfraHint": "CI/CD, containers, and ops foundations",
+    "gInfraTitle": "Infrastructure",
+    "gInfraHint": "Servers, virtualization, and delivery",
     "g4Title": "Tools & integrations",
     "g4Hint": "Delivery and third-party services",
     "g6Title": "Testing & QA",
-    "g6Hint": "Automated tests and load testing"
+    "g6Hint": "Automated tests and load testing",
+    "kicker": "Capabilities",
+    "gBackendTitle": "Backend Engineering",
+    "gBackendHint": "Application logic, services, and queued work",
+    "gErpTitle": "ERP Development",
+    "gErpHint": "Odoo modules, POS, and warehouse workflows",
+    "gApiTitle": "API Architecture",
+    "gApiHint": "REST contracts, auth, and retries",
+    "gAutomationTitle": "Automation",
+    "gAutomationHint": "Monitoring and workflow bridges",
+    "gDatabasesTitle": "Databases",
+    "gDatabasesHint": "Relational data and query performance",
+    "gQaTitle": "Testing and Quality Assurance",
+    "gQaHint": "Automated checks and load testing",
+    "gToolsTitle": "Tools and Integrations",
+    "gToolsHint": "Delivery tools and third-party services"
   },
   "projects": {
     "title": "Selected projects",
@@ -125,7 +146,9 @@
       "challenge": "Challenge",
       "approach": "Implementation",
       "result": "Result",
-      "original": "Open full resolution"
+      "original": "Open full resolution",
+      "overview": "Overview",
+      "technologies": "Technologies"
     },
     "items": {
       "odoo-food-wms": {
@@ -192,7 +215,8 @@
         "period": "August 2023",
         "description": "Secure CRUD civil records management and authentication using ASP.NET Web Forms and SQL Server."
       }
-    }
+    },
+    "kicker": "Selected work"
   },
   "contact": {
     "title": "Contact",
@@ -211,10 +235,74 @@
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn"
-    }
+    },
+    "kicker": "Contact",
+    "headline": "Let's build something meaningful."
   },
   "footer": {
     "tagline": "Backend · Odoo · APIs · Automation",
-    "copyright": "© 2026 Fadi Sameer Botros."
+    "copyright": "© 2026 Fadi Sameer Botros.",
+    "backToTop": "Back to top"
+  },
+  "architecture": {
+    "kicker": "Signature",
+    "title": "The architecture behind my work",
+    "lead": "A conceptual map of how I structure systems, linked to verified projects. This is not a diagram of one deployed platform.",
+    "conceptual": "Conceptual expertise map",
+    "related": "Related projects",
+    "nodes": {
+      "clients": {
+        "title": "Client applications",
+        "body": "Interfaces I connect to backend and ERP logic, including a Next.js POS client and a React volunteer app."
+      },
+      "pos": {
+        "title": "POS systems",
+        "body": "Multi-company Odoo POS work covering receipts, loyalty requests, and REST access for a separate frontend."
+      },
+      "apis": {
+        "title": "REST APIs",
+        "body": "Laravel and Odoo HTTP APIs that expose business operations to other applications."
+      },
+      "auth": {
+        "title": "Authentication",
+        "body": "Sign-in and identity checks used by platforms such as VisionMate and the civil registry system."
+      },
+      "logic": {
+        "title": "Business logic",
+        "body": "Domain rules for kitchens, warehouses, academic workflows, and internal operations."
+      },
+      "laravel": {
+        "title": "Laravel services",
+        "body": "Service layers, API resources, and application structure used across Laravel projects."
+      },
+      "odoo": {
+        "title": "Odoo ERP",
+        "body": "Odoo 19 Community configuration and custom modules for restaurant and warehouse operations."
+      },
+      "owl": {
+        "title": "OWL",
+        "body": "Odoo’s OWL UI used for the production kitchen display."
+      },
+      "bus": {
+        "title": "Odoo Bus",
+        "body": "Live order updates delivered to kitchen screens over Odoo Bus."
+      },
+      "databases": {
+        "title": "Databases",
+        "body": "MySQL, PostgreSQL, and SQL Server used by the showcased systems."
+      },
+      "queues": {
+        "title": "Queues",
+        "body": "Queued jobs in the Smart Expense Tracker backend."
+      },
+      "automation": {
+        "title": "Automation",
+        "body": "n8n workflows that move operational events between systems."
+      },
+      "integrations": {
+        "title": "External integrations",
+        "body": "Stripe, Firebase, Telegram, and similar services connected to verified projects."
+      }
+    }
   }
 }

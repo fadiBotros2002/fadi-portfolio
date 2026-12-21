@@ -1,5 +1,5 @@
 const CONFIG = {
-    DEFAULT_THEME: 'light',
+    DEFAULT_THEME: 'dark',
     COLORS: {
         success: '#047857',
         error: '#b91c1c',
@@ -20,14 +20,18 @@ class PortfolioApp {
         const currentLang = this.getCurrentLanguage();
         await window.I18n.load(currentLang);
 
-        this.setTheme(this.getCurrentTheme());
+        this.applyTheme(this.resolveTheme(), false);
+        this.watchSystemTheme();
         this.applyTranslations();
         renderProjects();
         this.setupEventListeners();
         this.setupContactActions();
         setupProjects();
-        const clock = document.querySelector('.portrait time');
+        if (typeof setupArchitecture === 'function') setupArchitecture();
+        if (typeof setupMotion === 'function') setupMotion();
+        const clock = document.querySelector('.hero-portrait time');
         const tick = () => {
+            if (!clock) return;
             clock.textContent = new Intl.DateTimeFormat(I18n.lang, {
                 timeZone: 'Asia/Damascus', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
             }).format(new Date());
@@ -66,6 +70,15 @@ class PortfolioApp {
         this.setupActiveNavigation();
         this.setupThemeToggle();
         this.setupLanguagePicker();
+        this.setupHeaderState();
+    }
+
+    setupHeaderState() {
+        const header = document.querySelector('.site-header');
+        if (!header) return;
+        const update = () => header.classList.toggle('is-scrolled', scrollY > 12);
+        update();
+        window.addEventListener('scroll', update, { passive: true });
     }
 
     setupMobileNav() {
@@ -198,8 +211,14 @@ class PortfolioApp {
         try { localStorage.setItem('language', lang); } catch {}
         document.dispatchEvent(new Event('languagechange'));
         this.applyTranslations();
+        document.querySelector('#study')?.close();
+        document.querySelector('#lightbox')?.close();
         if (typeof renderProjects === 'function') {
             renderProjects();
+        }
+        if (typeof renderArchitecture === 'function') {
+            const active = document.querySelector('[data-arch][aria-pressed="true"]');
+            renderArchitecture(active?.dataset.arch);
         }
     }
 
@@ -207,9 +226,38 @@ class PortfolioApp {
         return document.documentElement.getAttribute('data-theme') || CONFIG.DEFAULT_THEME;
     }
 
+    resolveTheme() {
+        try {
+            const stored = localStorage.getItem('theme');
+            if (stored === 'light' || stored === 'dark') return stored;
+        } catch {}
+        if (window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+        return CONFIG.DEFAULT_THEME;
+    }
+
+    watchSystemTheme() {
+        const media = window.matchMedia('(prefers-color-scheme: light)');
+        const onChange = () => {
+            try {
+                const stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') return;
+            } catch {}
+            this.applyTheme(this.resolveTheme(), false);
+        };
+        if (media.addEventListener) media.addEventListener('change', onChange);
+        else if (media.addListener) media.addListener(onChange);
+    }
+
     setTheme(theme) {
-        const next = theme === 'dark' ? 'dark' : 'light';
-        try { localStorage.setItem('theme', next); } catch {}
+        this.applyTheme(theme, true);
+    }
+
+    applyTheme(theme, persist) {
+        const next = theme === 'light' ? 'light' : 'dark';
+        if (persist) {
+            try { localStorage.setItem('theme', next); } catch {}
+        }
         document.documentElement.setAttribute('data-theme', next);
         document.documentElement.style.colorScheme = next;
         this.syncChromeLabels();
@@ -235,7 +283,7 @@ class PortfolioApp {
     syncMetaThemeColor(theme) {
         const meta = document.querySelector('meta[name="theme-color"]');
         if (!meta) return;
-        meta.setAttribute('content', theme === 'dark' ? '#0b0c10' : '#ffffff');
+        meta.setAttribute('content', theme === 'dark' ? '#08090B' : '#F8F8F5');
     }
 
     showNotification(message, type = 'info') {
@@ -298,6 +346,20 @@ class PortfolioApp {
         window.openMap = () => {
             window.open('https://maps.google.com/?q=Damascus,Syria', '_blank', 'noopener,noreferrer');
         };
+        document.querySelector('#contact')?.addEventListener('click', (event) => {
+            const copyButton = event.target.closest('[data-copy]');
+            if (copyButton) {
+                copyToClipboard(copyButton.dataset.copy);
+                return;
+            }
+            if (event.target.closest('[data-map]')) openMap();
+        });
+        document.querySelector('.back-to-top')?.addEventListener('click', (event) => {
+            event.preventDefault();
+            document.getElementById('home')?.scrollIntoView({
+                behavior: prefersReducedMotion() ? 'instant' : 'smooth'
+            });
+        });
     }
 }
 

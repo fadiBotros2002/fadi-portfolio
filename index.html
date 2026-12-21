@@ -1,20 +1,31 @@
 <!DOCTYPE html>
-<html data-theme="light" lang="en" dir="ltr">
+<html data-theme="dark" lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="/assets/images/fadi.webp" type="image/webp">
-    <title>Fadi Sameer Botros · Software Engineer</title>
-    <meta name="description" content="Backend Software Engineer and Odoo Developer. Backend systems, ERP solutions, and workflow automation.">
-    <meta name="theme-color" content="#ffffff">
-    <!-- Initialize theme & language early to avoid FOUC -->
+    <link rel="preload" as="font" href="/assets/fonts/manrope-latin-wght.woff2" type="font/woff2" crossorigin>
+    <title>Fadi Sameer Botros · Backend Software Engineer &amp; Odoo Developer</title>
+    <meta name="description" content="Backend Software Engineer and Odoo Developer in Damascus. Laravel APIs, Odoo ERP, and workflow automation. Open to remote work.">
+    <meta name="theme-color" content="#08090B">
+    <!-- Theme priority: saved preference, then OS, then dark. Language from storage. -->
     <script>
         (function() {
             try {
                 const storedTheme = localStorage.getItem('theme');
-                const theme = (storedTheme === 'light' || storedTheme === 'dark') ? storedTheme : 'light';
+                let theme = 'dark';
+                if (storedTheme === 'light' || storedTheme === 'dark') {
+                    theme = storedTheme;
+                } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+                    theme = 'light';
+                } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
                 document.documentElement.setAttribute('data-theme', theme);
                 document.documentElement.style.colorScheme = theme;
+                const themeColor = document.querySelector('meta[name="theme-color"]');
+                if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#08090B' : '#F8F8F5');
 
                 const storedLang = localStorage.getItem('language');
                 if (storedLang === 'ar') {
@@ -32,13 +43,18 @@
             }
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="/styles/main.css?v=portfolio2">
-    <link rel="stylesheet" href="/assets/styles/themes/light.css?v=portfolio2">
-    <link rel="stylesheet" href="/assets/styles/themes/dark.css?v=portfolio2">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-
+    <meta property="og:title" content="Fadi Sameer Botros · Backend Software Engineer &amp; Odoo Developer">
+    <meta property="og:description" content="Backend Software Engineer and Odoo Developer. Backend systems, ERP solutions, and workflow automation.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/assets/images/fadi-fallback.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Fadi Sameer Botros","jobTitle":"Backend Software Engineer & Odoo Developer","email":"fadibotros99@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Damascus","addressCountry":"SY"},"sameAs":["https://linkedin.com/in/fadi-botros-069668276","https://github.com/fadiBotros2002"]}
+    </script>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=v2">
+    <link rel="stylesheet" href="/styles/main.css?v=v2">
+    <link rel="stylesheet" href="/assets/styles/themes/light.css?v=v2">
+    <link rel="stylesheet" href="/assets/styles/themes/dark.css?v=v2">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -70,66 +86,427 @@
 </svg>
     <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
-    <div id="navigation"></div>
+    <header class="site-header">
+    <nav class="navbar" aria-label="Primary" data-i18n-aria-label="a11y.primaryNav">
+        <div class="nav-container">
+            <a href="#home" class="nav-brand" aria-label="Fadi Botros">
+                <svg class="monogram" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M18 12v40"/>
+                    <path d="M18 12h20"/>
+                    <path d="M18 32h14"/>
+                    <path d="M38 32h8c5 0 8 3 8 7.5S51 47 46 47H38"/>
+                    <path d="M38 32c5.2 0 8-2.6 8-7.2S43.2 18 38 18"/>
+                </svg>
+                <span class="nav-brand__name">Fadi Botros</span>
+            </a>
+
+            <div class="nav-panel" id="primary-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+                    <li class="nav-item"><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
+                    <li class="nav-item"><a href="#architecture" class="nav-link" data-i18n="nav.architecture">Architecture</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link" data-i18n="nav.about">Profile</a></li>
+                    <li class="nav-item"><a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a></li>
+                    <li class="nav-item"><a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-controls">
+                <button type="button" class="theme-toggle" aria-label="Switch to light theme" data-i18n-aria-label="a11y.themeToLight">
+                    <svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+                <div class="language-picker">
+                    <label class="visually-hidden" for="language-select-nav" data-i18n="a11y.language">Choose language</label>
+                    <svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg><span class="locale-code" aria-hidden="true">EN</span><svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg>
+                    <select id="language-select-nav" class="language-select" aria-label="Choose language" data-i18n-aria-label="a11y.language">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="de">Deutsch</option>
+                    </select>
+                </div>
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu" data-i18n-aria-label="a11y.menuOpen">
+                    <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+</header>
 
     <main id="main">
-        <div id="hero"></div>
-        <div id="projects"></div>
-        <div id="about"></div>
-        <div id="experience"></div>
-        <div id="skills"></div>
-        <div id="contact"></div>
+        <section id="home" class="hero">
+  <div class="hero-atmosphere" aria-hidden="true"></div>
+  <svg class="hero-paths" viewBox="0 0 1200 800" aria-hidden="true" focusable="false">
+    <path d="M40 620 H280 L340 540 H620 L700 460 H980"/>
+    <path d="M80 180 H260 L320 250 H540"/>
+    <circle cx="280" cy="620" r="3.5"/>
+    <circle cx="700" cy="460" r="3.5"/>
+    <circle cx="320" cy="250" r="3.5"/>
+  </svg>
+  <div class="hero-stage">
+    <div class="hero-copy">
+      <div class="meta">
+        <p class="availability" data-i18n="hero.status">Open to remote work</p>
+        <span class="count"><span data-stat="catalog-count">8</span> <span data-i18n="hero.statProjects">selected projects</span></span>
+      </div>
+      <h1>
+        <span class="hero-name" data-i18n="hero.name">Fadi Botros</span><span class="dot">.</span>
+      </h1>
+      <p class="hero-lines">
+        <span data-i18n="hero.line1">Engineering systems.</span>
+        <span data-i18n="hero.line2">Simplifying complexity.</span>
+      </p>
+      <p class="role" data-i18n="hero.subtitle">Backend Software Engineer &amp; Odoo Developer</p>
+      <p class="summary" data-i18n="hero.summary">I build Laravel APIs and customize Odoo for the way teams work, from routing kitchen orders to tracking warehouse stock.</p>
+      <div class="actions">
+        <a href="#odoo-projects" class="btn primary magnetic"><span data-i18n="hero.viewProjects">Explore my work</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#contact" class="btn magnetic"><svg class="icon envelope" aria-hidden="true"><use href="#i-envelope"/></svg><span data-i18n="hero.contactMe">Get in touch</span></a>
+      </div>
+      <div class="identity" data-i18n-aria-label="hero.identityLabel">
+        <span>Laravel</span><span>Odoo</span><span>REST APIs</span><span data-i18n="hero.identityAutomation">Automation</span>
+      </div>
+    </div>
+    <figure class="hero-portrait">
+      <picture>
+        <source srcset="/assets/images/fadi.webp" type="image/webp">
+        <img src="/assets/images/fadi-fallback.jpg" alt="Fadi Sameer Botros" data-i18n-alt="hero.portraitAlt" width="960" height="960" fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption>
+        <span data-i18n="about.location">Damascus, Syria</span>
+        <time dir="ltr"></time>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+        <section id="projects" class="projects">
+  <div class="container" id="odoo-projects">
+    <div class="section-kicker" data-i18n="projects.kicker">Selected work</div>
+    <div class="work-head">
+      <h2 data-i18n="projects.title">Selected projects</h2>
+      <div class="filters" role="group" data-i18n-aria-label="projects.title">
+        <button data-filter="all" aria-pressed="true" data-i18n="projects.ui.all">All</button>
+        <button data-filter="odoo" aria-pressed="false" data-i18n="projects.odooTitle">Odoo ERP</button>
+        <button data-filter="software" aria-pressed="false" data-i18n="projects.softwareTitle">Software &amp; automation</button>
+      </div>
+    </div>
+    <p class="section-lead" data-i18n="projects.lead">Odoo ERP implementations plus Laravel backends — screenshots and demos where available.</p>
+    <div id="odooProjectsGrid" class="project-stack" role="group" data-i18n-aria-label="projects.odooTitle"></div>
+    <div id="projectsGrid" class="project-stack" role="group" data-i18n-aria-label="projects.softwareTitle"></div>
+  </div>
+  <dialog id="study" aria-labelledby="study-title"></dialog>
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <header>
+      <h2 id="lightbox-title" class="visually-hidden">Image</h2>
+      <button type="button" data-lightbox-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <img alt="">
+  </dialog>
+</section>
+        <section id="architecture" class="architecture">
+  <div class="container">
+    <p class="section-kicker" data-i18n="architecture.kicker">Signature</p>
+    <h2 data-i18n="architecture.title">The architecture behind my work</h2>
+    <p class="section-lead" data-i18n="architecture.lead">A conceptual map of how I structure systems, linked to verified projects. This is not a diagram of one deployed platform.</p>
+    <p class="architecture-note" data-i18n="architecture.conceptual">Conceptual expertise map</p>
+    <div class="architecture-layout">
+      <ol class="architecture-flow" id="architecture-flow"></ol>
+      <aside class="architecture-panel" id="architecture-panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+        <section id="about" class="about">
+    <div class="container about-editorial">
+        <p class="section-kicker" data-i18n="about.kicker">Profile</p>
+        <h2 class="section-title" data-i18n="about.title">Profile</h2>
+        <p class="lead" data-i18n="about.description1">Backend software engineer and Odoo developer/implementer — PHP/Laravel APIs, FilamentPHP enterprise apps, and custom Odoo 19 modules.</p>
+        <p data-i18n="about.description2">I prioritize clean, secure code and database performance, with frontend support in Blade and Next.js, plus n8n automation for production workflows.</p>
+        <ul class="about-highlights">
+            <li data-i18n="about.h1">Odoo 19 Community · Python · XML · OWL</li>
+            <li data-i18n="about.h2">Laravel · FilamentPHP · REST APIs · Queues · RBAC</li>
+            <li data-i18n="about.h3">MySQL &amp; PostgreSQL · PHPUnit · JMeter · K6 · Playwright</li>
+        </ul>
+        <dl class="about-facts">
+            <div><dt data-i18n="about.factFocus">Focus</dt><dd data-i18n="about.factFocusValue">Backend · Odoo · APIs</dd></div>
+            <div><dt data-i18n="about.factEdu">Education</dt><dd data-i18n="about.factEduValue">B.Sc. Software Engineering — AIU (2025)</dd></div>
+            <div><dt data-i18n="about.factLang">Languages</dt><dd data-i18n="about.factLangValue">Arabic · English · German</dd></div>
+        </dl>
+        <div class="about-info">
+            <a href="mailto:fadibotros99@gmail.com">fadibotros99@gmail.com</a>
+            <a href="tel:+963938641779" dir="ltr">+963 938 641 779</a>
+            <span data-i18n="about.location">Damascus, Syria</span>
+            <a href="https://linkedin.com/in/fadi-botros-069668276" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/fadiBotros2002" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+    </div>
+</section>
+        <section id="experience" class="experience">
+    <div class="container">
+        <p class="section-kicker" data-i18n="experience.kicker">Career</p>
+        <h2 class="section-title" data-i18n="experience.title">Work experience</h2>
+        <p class="section-lead" data-i18n="experience.lead">Backend, Odoo ERP, and infrastructure automation.</p>
+
+        <div class="experience-timeline">
+            <article class="experience-card experience-card--accent">
+                <div class="experience-meta">
+                    <span class="date" data-i18n="experience.asas.date">Apr 2026 – Present</span>
+                    <span class="experience-badge">ASAS</span>
+                </div>
+                <h3 class="experience-role" data-i18n="experience.asas.role">Backend &amp; Odoo ERP Developer</h3>
+                <details open>
+                    <summary data-i18n="experience.details">Responsibilities</summary>
+                    <ul class="experience-list">
+                        <li data-i18n="experience.asas.b1">Owned Laravel API and MySQL layers for internal business systems — procurement, document control, and multi-company POS integrations.</li>
+                        <li data-i18n="experience.asas.b2">Delivered cloud file management and electronic document archiving with access control for outgoing/incoming correspondence.</li>
+                        <li data-i18n="experience.asas.b3">Shipped a full-stack procurement system covering purchase workflows, quotations, and invoicing end to end.</li>
+                        <li data-i18n="experience.asas.b4">Built custom Odoo 19 modules for production restaurant operations — real-time Kitchen Display (OWL + Odoo bus) for live order routing.</li>
+                        <li data-i18n="experience.asas.b5">Extended multi-company POS with thermal/A4 receipts and loyalty REST APIs with automated retry for unreliable links.</li>
+                        <li data-i18n="experience.asas.b6">Exposed Odoo 19 POS logic through REST APIs for a separate Next.js frontend and adapted accounting screens to internal workflows.</li>
+                    </ul>
+                </details>
+            </article>
+
+            <article class="experience-card">
+                <div class="experience-meta">
+                    <span class="date" data-i18n="experience.freelance.date">Feb – Apr 2026</span>
+                    <span class="experience-badge" data-i18n="experience.independent">Freelance</span>
+                </div>
+                <h3 class="experience-role" data-i18n="experience.freelance.role">Freelance software developer</h3>
+                <details>
+                    <summary data-i18n="experience.details">Responsibilities</summary>
+                    <ul class="experience-list">
+                        <li data-i18n="experience.freelance.b1">Smart Expense Tracker (Laravel 12, MySQL): service layers, API resources, queues, Firebase notifications.</li>
+                        <li data-i18n="experience.freelance.b2">Graduation Management System (PHP, Laravel): academic workflows, document validation, reports.</li>
+                    </ul>
+                </details>
+            </article>
+
+            <article class="experience-card">
+                <div class="experience-meta">
+                    <span class="date" data-i18n="experience.samware.date">Jul – Dec 2025</span>
+                    <span class="experience-badge">SAMWare-Cs</span>
+                </div>
+                <h3 class="experience-role" data-i18n="experience.samware.role">Junior System Administrator &amp; n8n Automation Specialist</h3>
+                <details>
+                    <summary data-i18n="experience.details">Responsibilities</summary>
+                    <ul class="experience-list">
+                        <li data-i18n="experience.samware.b1">Data center: hands-on hardware — servers, switches, and storage in production.</li>
+                        <li data-i18n="experience.samware.b2">Virtualization: deployed and configured VMware ESXi environments.</li>
+                        <li data-i18n="experience.samware.b3">Automation: n8n monitoring bridge from Proxmox API to Telegram for instant alerts.</li>
+                    </ul>
+                </details>
+            </article>
+
+            <article class="experience-card">
+                <div class="experience-meta">
+                    <span class="date">2025</span>
+                    <span class="experience-badge">AIU</span>
+                </div>
+                <h3 class="experience-role" data-i18n="experience.education.degree">B.Sc. Software Engineering</h3>
+                <p class="education-strip__text" data-i18n="experience.education.school">Arab International University (AIU) · Graduated 2025</p>
+                <p class="languages-inline" data-i18n="experience.education.languages" data-i18n-html><strong>Languages:</strong> Arabic (native) · English (professional) · German (good)</p>
+            </article>
+        </div>
+    </div>
+</section>
+        <section id="skills" class="skills">
+    <div class="container">
+        <p class="section-kicker" data-i18n="skills.kicker">Capabilities</p>
+        <h2 class="section-title" data-i18n="skills.title">Core skills</h2>
+        <p class="section-lead" data-i18n="skills.lead">Capabilities grouped by the work they support. No percentage bars.</p>
+
+        <div class="skill-rows">
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">01</span>
+                    <div>
+                        <h3 data-i18n="skills.gBackendTitle">Backend Engineering</h3>
+                        <p data-i18n="skills.gBackendHint">Application logic, services, and queued work</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">PHP · Laravel · FilamentPHP · Queues / Jobs · Event-driven</p>
+                <p class="skill-row__projects"><a href="#project-visionmate">VisionMate</a> · <a href="#project-wazefni">Wazefni</a> · <a href="#project-smart-expense">Smart Expense Tracker</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">02</span>
+                    <div>
+                        <h3 data-i18n="skills.gErpTitle">ERP Development</h3>
+                        <p data-i18n="skills.gErpHint">Odoo modules, POS, and warehouse workflows</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">Odoo 19 Community · Python · XML · OWL · POS</p>
+                <p class="skill-row__projects"><a href="#project-odoo-kds">Odoo KDS</a> · <a href="#project-odoo-food-wms">Food WMS</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">03</span>
+                    <div>
+                        <h3 data-i18n="skills.gApiTitle">API Architecture</h3>
+                        <p data-i18n="skills.gApiHint">REST contracts, auth, and retries</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">RESTful APIs · RBAC · WebSockets · Retry logic</p>
+                <p class="skill-row__projects"><a href="#project-odoo-kds">Odoo KDS</a> · <a href="#project-visionmate">VisionMate</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">04</span>
+                    <div>
+                        <h3 data-i18n="skills.gAutomationTitle">Automation</h3>
+                        <p data-i18n="skills.gAutomationHint">Monitoring and workflow bridges</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">n8n · Telegram · Proxmox API</p>
+                <p class="skill-row__projects"><a href="#project-proxmox-alerts">Proxmox → Telegram</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">05</span>
+                    <div>
+                        <h3 data-i18n="skills.gDatabasesTitle">Databases</h3>
+                        <p data-i18n="skills.gDatabasesHint">Relational data and query performance</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">MySQL · PostgreSQL · SQL Server · ORM optimization</p>
+                <p class="skill-row__projects"><a href="#project-odoo-food-wms">Food WMS</a> · <a href="#project-civil-registry">Civil Registry</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">06</span>
+                    <div>
+                        <h3 data-i18n="skills.gInfraTitle">Infrastructure</h3>
+                        <p data-i18n="skills.gInfraHint">Servers, virtualization, and delivery</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">Linux · Docker · Proxmox · VMware ESXi · GitHub Actions</p>
+                <p class="skill-row__projects"><a href="#project-proxmox-alerts">Proxmox → Telegram</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">07</span>
+                    <div>
+                        <h3 data-i18n="skills.gFrontendTitle">Frontend</h3>
+                        <p data-i18n="skills.gFrontendHint">Interfaces that consume the backends I build</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">JavaScript / TypeScript · Blade · Next.js · React</p>
+                <p class="skill-row__projects"><a href="#project-odoo-kds">Odoo KDS</a> · <a href="#project-visionmate">VisionMate</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">08</span>
+                    <div>
+                        <h3 data-i18n="skills.gQaTitle">Testing and Quality Assurance</h3>
+                        <p data-i18n="skills.gQaHint">Automated checks and load testing</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">PHPUnit · JMeter · K6 · Playwright</p>
+                <p class="skill-row__projects"><a href="#project-wazefni">Wazefni</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">09</span>
+                    <div>
+                        <h3 data-i18n="skills.gToolsTitle">Tools and Integrations</h3>
+                        <p data-i18n="skills.gToolsHint">Delivery tools and third-party services</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">Git · Jira · Postman · Firebase · Stripe · SMTP</p>
+                <p class="skill-row__projects"><a href="#project-visionmate">VisionMate</a> · <a href="#project-smart-expense">Smart Expense Tracker</a></p>
+            </article>
+        </div>
+    </div>
+</section>
+        <section id="contact" class="contact">
+    <div class="container">
+        <p class="section-kicker" data-i18n="contact.kicker">Contact</p>
+        <h2 class="contact-headline" data-i18n="contact.headline">Let's build something meaningful.</h2>
+        <p class="section-lead" data-i18n="contact.description">Open to remote work on Laravel backends, Odoo ERP, APIs, and automation.</p>
+
+        <div class="contact-methods">
+            <div class="contact-row">
+                <div>
+                    <h3 data-i18n="contact.email">Email</h3>
+                    <a href="mailto:fadibotros99@gmail.com">fadibotros99@gmail.com</a>
+                </div>
+                <button type="button" class="btn contact-action" data-copy="fadibotros99@gmail.com">
+                    <svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg>
+                    <span data-i18n="contact.copy">Copy</span>
+                </button>
+            </div>
+            <div class="contact-row">
+                <div>
+                    <h3 data-i18n="contact.phone">Phone</h3>
+                    <a dir="ltr" href="tel:+963938641779">+963 938 641 779</a>
+                </div>
+                <button type="button" class="btn contact-action" data-copy="+963 938641779">
+                    <svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg>
+                    <span data-i18n="contact.copy">Copy</span>
+                </button>
+            </div>
+            <div class="contact-row">
+                <div>
+                    <h3 data-i18n="contact.location">Location</h3>
+                    <p data-i18n="contact.locationValue">Damascus, Syria</p>
+                </div>
+                <button type="button" class="btn contact-action" data-map>
+                    <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg>
+                    <span data-i18n="contact.map">Map</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="contact-social">
+            <a href="https://linkedin.com/in/fadi-botros-069668276" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="contact.social.linkedin">LinkedIn</span>
+                <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+            <a href="https://github.com/fadiBotros2002" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="contact.social.github">GitHub</span>
+                <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
     </main>
 
-    <div id="footer"></div>
+    <footer class="footer">
+    <div class="container footer-grid">
+        <a href="#home" class="footer-brand">
+            <svg class="monogram" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M18 12v40"/>
+                <path d="M18 12h20"/>
+                <path d="M18 32h14"/>
+                <path d="M38 32h8c5 0 8 3 8 7.5S51 47 46 47H38"/>
+                <path d="M38 32c5.2 0 8-2.6 8-7.2S43.2 18 38 18"/>
+            </svg>
+            <span>
+                <strong>Fadi Sameer Botros</strong>
+                <span data-i18n="footer.tagline">Backend · Odoo · APIs · Automation</span>
+            </span>
+        </a>
+        <p class="footer-copy" data-i18n="footer.copyright">© 2026 Fadi Sameer Botros.</p>
+        <a class="back-to-top" href="#home" data-i18n="footer.backToTop" data-i18n-aria-label="a11y.backToTop">Back to top</a>
+    </div>
+</footer>
 
-    <script src="/js/i18n/config.js?v=portfolio2"></script>
-    <script src="/js/i18n/loader.js?v=portfolio2"></script>
-    <script src="/js/projects-catalog.js?v=portfolio2"></script>
-    <script src="/js/projects.js?v=portfolio2"></script>
-    <script src="/js/app.js?v=portfolio2"></script>
+    <script src="/js/i18n/config.js?v=v2"></script>
+    <script src="/js/i18n/loader.js?v=v2"></script>
+    <script src="/js/projects-catalog.js?v=v2"></script>
+    <script src="/js/projects.js?v=v2"></script>
+    <script src="/js/architecture.js?v=v2"></script>
+    <script src="/js/motion.js?v=v2"></script>
+    <script src="/js/app.js?v=v2"></script>
     <script>
-        async function loadComponents() {
-            try {
-                const components = [
-                    { id: 'navigation', file: '/components/navigation.html' },
-                    { id: 'hero', file: '/components/hero.html' },
-                    { id: 'about', file: '/components/about.html' },
-                    { id: 'experience', file: '/components/experience.html' },
-                    { id: 'skills', file: '/components/skills.html' },
-                    { id: 'projects', file: '/components/projects.html' },
-                    { id: 'contact', file: '/components/contact.html' },
-                    { id: 'footer', file: '/components/footer.html' }
-                ];
-
-                await Promise.all(
-                    components.map(async ({ id, file }) => {
-                        const response = await fetch(file, { cache: 'no-store' });
-                        if (!response.ok) {
-                            throw new Error(`Failed to load ${file}: ${response.status}`);
-                        }
-                        const html = await response.text();
-                        const element = document.getElementById(id);
-                        if (element) {
-                            element.outerHTML = html;
-                        } else {
-                            console.error(`Element with id ${id} not found`);
-                        }
-                    })
-                );
-
-                if (window.PortfolioApp) {
-                    window.portfolioAppInstance = new PortfolioApp();
-                    await window.portfolioAppInstance.ready;
-                } else {
-                    console.error('PortfolioApp class not found');
-                }
-            } catch (error) {
-                console.error('Error loading components:', error);
+        document.addEventListener('DOMContentLoaded', async function () {
+            if (!window.PortfolioApp) {
+                console.error('PortfolioApp class not found');
+                return;
             }
-        }
-
-        document.addEventListener('DOMContentLoaded', loadComponents);
+            window.portfolioAppInstance = new PortfolioApp();
+            await window.portfolioAppInstance.ready;
+            document.documentElement.classList.add('theme-animate');
+        });
     </script>
 </body>
 </html>

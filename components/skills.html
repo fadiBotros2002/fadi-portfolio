@@ -1,126 +1,108 @@
 <section id="skills" class="skills">
     <div class="container">
+        <p class="section-kicker" data-i18n="skills.kicker">Capabilities</p>
         <h2 class="section-title" data-i18n="skills.title">Core skills</h2>
+        <p class="section-lead" data-i18n="skills.lead">Capabilities grouped by the work they support. No percentage bars.</p>
 
-
-        <div class="cv-skills-grid">
-            <article class="cv-skill-panel">
-                <div class="cv-skill-panel__head">
-                    <span class="cv-skill-panel__icon"><svg class="icon php" aria-hidden="true"><use href="#i-php"/></svg></span>
+        <div class="skill-rows">
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">01</span>
                     <div>
-                        <h3 data-i18n="skills.g1Title">Backend &amp; APIs</h3>
-                        <p class="cv-skill-panel__hint" data-i18n="skills.g1Hint">Application and API layers</p>
+                        <h3 data-i18n="skills.gBackendTitle">Backend Engineering</h3>
+                        <p data-i18n="skills.gBackendHint">Application logic, services, and queued work</p>
                     </div>
                 </div>
-                <div class="tag-cloud">
-                    <span class="tag tag--strong">PHP</span>
-                    <span class="tag tag--strong">Laravel</span>
-                    <span class="tag tag--strong">FilamentPHP</span>
-                    <span class="tag">RESTful APIs</span>
-                    <span class="tag">Event-driven</span>
-                    <span class="tag">Queues / Jobs</span>
-                    <span class="tag">WebSockets</span>
-                    <span class="tag">RBAC</span>
-                </div>
+                <p class="skill-row__tech">PHP · Laravel · FilamentPHP · Queues / Jobs · Event-driven</p>
+                <p class="skill-row__projects"><a href="#project-visionmate">VisionMate</a> · <a href="#project-wazefni">Wazefni</a> · <a href="#project-smart-expense">Smart Expense Tracker</a></p>
             </article>
-
-            <article class="cv-skill-panel">
-                <div class="cv-skill-panel__head">
-                    <span class="cv-skill-panel__icon"><svg class="icon cubes" aria-hidden="true"><use href="#i-cubes"/></svg></span>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">02</span>
                     <div>
-                        <h3 data-i18n="skills.g2Title">ERP &amp; automation</h3>
-                        <p class="cv-skill-panel__hint" data-i18n="skills.g2Hint">Odoo implementations and workflow automation</p>
+                        <h3 data-i18n="skills.gErpTitle">ERP Development</h3>
+                        <p data-i18n="skills.gErpHint">Odoo modules, POS, and warehouse workflows</p>
                     </div>
                 </div>
-                <div class="tag-cloud">
-                    <span class="tag tag--strong">Odoo 19 Community</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">XML</span>
-                    <span class="tag">OWL</span>
-                    <span class="tag tag--strong">n8n</span>
-                </div>
+                <p class="skill-row__tech">Odoo 19 Community · Python · XML · OWL · POS</p>
+                <p class="skill-row__projects"><a href="#project-odoo-kds">Odoo KDS</a> · <a href="#project-odoo-food-wms">Food WMS</a></p>
             </article>
-
-            <article class="cv-skill-panel">
-                <div class="cv-skill-panel__head">
-                    <span class="cv-skill-panel__icon"><svg class="icon code" aria-hidden="true"><use href="#i-code"/></svg></span>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">03</span>
+                    <div>
+                        <h3 data-i18n="skills.gApiTitle">API Architecture</h3>
+                        <p data-i18n="skills.gApiHint">REST contracts, auth, and retries</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">RESTful APIs · RBAC · WebSockets · Retry logic</p>
+                <p class="skill-row__projects"><a href="#project-odoo-kds">Odoo KDS</a> · <a href="#project-visionmate">VisionMate</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">04</span>
+                    <div>
+                        <h3 data-i18n="skills.gAutomationTitle">Automation</h3>
+                        <p data-i18n="skills.gAutomationHint">Monitoring and workflow bridges</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">n8n · Telegram · Proxmox API</p>
+                <p class="skill-row__projects"><a href="#project-proxmox-alerts">Proxmox → Telegram</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">05</span>
+                    <div>
+                        <h3 data-i18n="skills.gDatabasesTitle">Databases</h3>
+                        <p data-i18n="skills.gDatabasesHint">Relational data and query performance</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">MySQL · PostgreSQL · SQL Server · ORM optimization</p>
+                <p class="skill-row__projects"><a href="#project-odoo-food-wms">Food WMS</a> · <a href="#project-civil-registry">Civil Registry</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">06</span>
+                    <div>
+                        <h3 data-i18n="skills.gInfraTitle">Infrastructure</h3>
+                        <p data-i18n="skills.gInfraHint">Servers, virtualization, and delivery</p>
+                    </div>
+                </div>
+                <p class="skill-row__tech">Linux · Docker · Proxmox · VMware ESXi · GitHub Actions</p>
+                <p class="skill-row__projects"><a href="#project-proxmox-alerts">Proxmox → Telegram</a></p>
+            </article>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">07</span>
                     <div>
                         <h3 data-i18n="skills.gFrontendTitle">Frontend</h3>
-                        <p class="cv-skill-panel__hint" data-i18n="skills.gFrontendHint">UI layers I ship with</p>
+                        <p data-i18n="skills.gFrontendHint">Interfaces that consume the backends I build</p>
                     </div>
                 </div>
-                <div class="tag-cloud">
-                    <span class="tag">JavaScript / TypeScript</span>
-                    <span class="tag">Blade</span>
-                    <span class="tag">Next.js</span>
-                    <span class="tag">React</span>
-                </div>
+                <p class="skill-row__tech">JavaScript / TypeScript · Blade · Next.js · React</p>
+                <p class="skill-row__projects"><a href="#project-odoo-kds">Odoo KDS</a> · <a href="#project-visionmate">VisionMate</a></p>
             </article>
-
-            <article class="cv-skill-panel">
-                <div class="cv-skill-panel__head">
-                    <span class="cv-skill-panel__icon"><svg class="icon database" aria-hidden="true"><use href="#i-database"/></svg></span>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">08</span>
                     <div>
-                        <h3 data-i18n="skills.g3Title">Databases</h3>
-                        <p class="cv-skill-panel__hint" data-i18n="skills.g3Hint">Reliability and ORM tuning</p>
+                        <h3 data-i18n="skills.gQaTitle">Testing and Quality Assurance</h3>
+                        <p data-i18n="skills.gQaHint">Automated checks and load testing</p>
                     </div>
                 </div>
-                <div class="tag-cloud">
-                    <span class="tag tag--strong">MySQL</span>
-                    <span class="tag tag--strong">PostgreSQL</span>
-                    <span class="tag">ORM optimization</span>
-                    <span class="tag">SQL Server</span>
-                </div>
+                <p class="skill-row__tech">PHPUnit · JMeter · K6 · Playwright</p>
+                <p class="skill-row__projects"><a href="#project-wazefni">Wazefni</a></p>
             </article>
-
-            <article class="cv-skill-panel">
-                <div class="cv-skill-panel__head">
-                    <span class="cv-skill-panel__icon"><svg class="icon server" aria-hidden="true"><use href="#i-server"/></svg></span>
+            <article class="skill-row">
+                <div class="skill-row__head">
+                    <span class="skill-row__index">09</span>
                     <div>
-                        <h3 data-i18n="skills.gInfraTitle">DevOps &amp; infrastructure</h3>
-                        <p class="cv-skill-panel__hint" data-i18n="skills.gInfraHint">CI/CD, containers, and ops foundations</p>
+                        <h3 data-i18n="skills.gToolsTitle">Tools and Integrations</h3>
+                        <p data-i18n="skills.gToolsHint">Delivery tools and third-party services</p>
                     </div>
                 </div>
-                <div class="tag-cloud">
-                    <span class="tag">GitHub Actions</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">Linux (Ubuntu)</span>
-                    <span class="tag">Proxmox</span>
-                    <span class="tag">VMware ESXi</span>
-                </div>
-            </article>
-
-            <article class="cv-skill-panel">
-                <div class="cv-skill-panel__head">
-                    <span class="cv-skill-panel__icon"><svg class="icon vial" aria-hidden="true"><use href="#i-vial"/></svg></span>
-                    <div>
-                        <h3 data-i18n="skills.g6Title">Testing &amp; QA</h3>
-                        <p class="cv-skill-panel__hint" data-i18n="skills.g6Hint">Automated tests and load testing</p>
-                    </div>
-                </div>
-                <div class="tag-cloud">
-                    <span class="tag tag--strong">PHPUnit</span>
-                    <span class="tag">JMeter</span>
-                    <span class="tag">K6</span>
-                    <span class="tag">Playwright</span>
-                </div>
-            </article>
-
-            <article class="cv-skill-panel">
-                <div class="cv-skill-panel__head">
-                    <span class="cv-skill-panel__icon"><svg class="icon toolbox" aria-hidden="true"><use href="#i-toolbox"/></svg></span>
-                    <div>
-                        <h3 data-i18n="skills.g4Title">Tools &amp; integrations</h3>
-                        <p class="cv-skill-panel__hint" data-i18n="skills.g4Hint">Delivery and third-party services</p>
-                    </div>
-                </div>
-                <div class="tag-cloud">
-                    <span class="tag">Git (GitHub / GitLab)</span>
-                    <span class="tag">Jira</span>
-                    <span class="tag">Postman</span>
-                    <span class="tag">Firebase (Auth / FCM)</span>
-                    <span class="tag">Stripe</span>
-                </div>
+                <p class="skill-row__tech">Git · Jira · Postman · Firebase · Stripe · SMTP</p>
+                <p class="skill-row__projects"><a href="#project-visionmate">VisionMate</a> · <a href="#project-smart-expense">Smart Expense Tracker</a></p>
             </article>
         </div>
     </div>

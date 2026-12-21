@@ -14,7 +14,7 @@ Public CV-style site for **Fadi Sameer Botros** — backend software engineer an
 
 Visitor-facing features:
 
-- Single-page portfolio: hero, profile, experience, skills, projects, contact, footer.
+- Single-page portfolio: hero, projects, architecture, profile, experience, skills, contact, footer.
 - Positioning: Laravel/Odoo backends, ERP workflows (inventory, POS, documents), APIs, automation.
 - Two project grids: **Odoo ERP** then **Software & automation**.
 - Light/dark theme; locales **en / ar (RTL) / de**.
@@ -33,11 +33,11 @@ There is **no** login, CMS, contact-form backend, database, or first-party API.
 |------|----------------------|
 | Runtime | Static HTML/CSS/vanilla JS. No `package.json`, Composer, bundler, or required test framework. |
 | Hosting config | `netlify.toml` — `publish = "."` |
-| Fonts | Google Fonts: Inter (EN/DE), IBM Plex Sans Arabic (AR), JetBrains Mono (technical labels) |
+| Fonts | Self-hosted Manrope (EN/DE), IBM Plex Sans Arabic (AR), IBM Plex Mono (technical labels) |
 | Icons | Local SVG symbols in index.html |
 | Node / PHP / Odoo versions | **Not applicable** to the live site. Card tags mention Odoo 19, Laravel, Laravel 12, etc. as project metadata only. |
 
-Serve from site root (root-absolute `/js`, `/styles`, `/components`). Opening `index.html` as `file://` will not load fragments or locale JSON (**unverified** on every local server; fetch-based loading requires HTTP).
+Serve from site root (root-absolute `/js`, `/styles`, `/assets`). Opening `index.html` as `file://` will not load locale JSON. After editing `components/`, run `node scripts/assemble.js`.
 
 ---
 
@@ -45,23 +45,26 @@ Serve from site root (root-absolute `/js`, `/styles`, `/components`). Opening `i
 
 ### Live runtime flow
 
-1. Inline script in `index.html` sets `data-theme`, `color-scheme`, and `lang`/`dir` from `localStorage` (FOUC guard). Defaults: theme `light`, language `en`.
-2. Placeholders in `index.html` are filled by parallel `fetch` of `components/*.html`. Skip link and `<main id="main">` live in the shell.
+1. Inline script in assembled `index.html` sets `data-theme`, `color-scheme`, and `lang`/`dir` (FOUC guard). Theme priority: saved preference, then OS, then dark. Language default: `en`.
+2. Section markup is already inlined from `components/*.html` by `scripts/assemble.js`. Skip link and `<main id="main">` live in the shell.
 3. `new PortfolioApp()`: load locale JSON → apply i18n → bind UI → `renderProjects()` → optional deep-link scroll. No body opacity fade.
 4. Language change reloads JSON, re-applies DOM copy, and re-renders project cards.
 
 ### Live files (edit these)
 
 ```
-index.html                 Shell + component loader
+index.template.html        Shell + @include markers
+index.html                 Assembled page; do not edit by hand
 components/*.html          Section markup; copy via data-i18n
+scripts/assemble.js        Inlines components into index.html
 js/i18n/config.js          Locales, cycle, JSON base path
 js/i18n/loader.js          window.I18n — load / t / apply
 js/projects-catalog.js     PROJECTS_CATALOG structure only
 js/projects.js             Card render, gallery, deep links
 js/app.js                  PortfolioApp: theme, i18n UI, nav, stats, contact helpers
-styles/main.css            Layout and components
+styles/main.css            Design tokens, layout and components
 assets/styles/themes/{light,dark}.css   CSS variables on [data-theme]
+assets/fonts/              Self-hosted WOFF2 files
 assets/i18n/{en,ar,de}.json             All translated UI + project copy
 assets/images/             Profile + project screenshots
 netlify.toml               Publish root + /p/:project redirect
@@ -146,6 +149,6 @@ See specs/architecture.md for the current layout. Use the original three locales
 
 Project filters, dialogs and gallery interactions use delegation in js/projects.js. Keep copy escaped and use the English, Arabic and German fields documented in specs/i18n.md. The dynamic card helpers addProject, removeProject and updateProject change the in-memory catalog only.
 
-Theme and locale preferences persist when browser storage is available. The only external font dependency is Google Fonts. Contact actions use mail, telephone, the Clipboard API and Google Maps. No credentials, account system or server-side form are required.
+Theme priority is saved preference, then the operating system color scheme, then dark. Locale preference persists when browser storage is available. Fonts are self-hosted. Contact actions use mail, telephone, the Clipboard API and Google Maps. No credentials, account system or server-side form are required.
 
 Read README.md for preview and regression checks. Update matching specs whenever changing the site.

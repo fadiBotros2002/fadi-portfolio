@@ -6,7 +6,7 @@ Source of truth for editing this repo. **Do not gitignore** — these files ship
 
 | File | When to read |
 |------|----------------|
-| [architecture.md](./architecture.md) | Site structure, sections, hero stats, nav |
+| [architecture.md](./architecture.md) | Site structure, assemble step, sections, hero stats, nav, theme priority |
 | [editing-projects.md](./editing-projects.md) | Add / hide / update cards; Odoo vs software groups |
 | [i18n.md](./i18n.md) | Languages, translation keys, RTL |
 | [showcase/](./showcase/) | Context for each live project card |

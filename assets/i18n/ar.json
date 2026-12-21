@@ -6,7 +6,8 @@
     "menuClose": "إغلاق القائمة",
     "themeToDark": "التبديل إلى المظهر الداكن",
     "themeToLight": "التبديل إلى المظهر الفاتح",
-    "language": "اختر اللغة"
+    "language": "اختر اللغة",
+    "backToTop": "العودة إلى الأعلى"
   },
   "nav": {
     "home": "الرئيسية",
@@ -15,7 +16,8 @@
     "skills": "مهارات",
     "projects": "مشاريع",
     "linkedin": "LinkedIn",
-    "contact": "تواصل"
+    "contact": "تواصل",
+    "architecture": "البنية"
   },
   "hero": {
     "kicker": "مرحباً، أنا",
@@ -34,7 +36,9 @@
     "identityAutomation": "الأتمتة",
     "portraitAlt": "فادي سمير بطرس",
     "status": "متاح للعمل عن بُعد",
-    "summary": "أطوّر واجهات برمجية باستخدام Laravel وأخصّص Odoo لتلبية احتياجات فرق العمل، من توجيه طلبات المطبخ إلى تتبّع المخزون."
+    "summary": "أطوّر واجهات برمجية باستخدام Laravel وأخصّص Odoo لتلبية احتياجات فرق العمل، من توجيه طلبات المطبخ إلى تتبّع المخزون.",
+    "line1": "هندسة الأنظمة.",
+    "line2": "تبسيط التعقيد."
   },
   "about": {
     "title": "نبذة",
@@ -50,7 +54,8 @@
     "factLangValue": "عربية · إنجليزية · ألمانية",
     "h1": "Odoo 19 Community · Python · XML · OWL",
     "h2": "Laravel · FilamentPHP · REST APIs · Queues · RBAC",
-    "h3": "MySQL وPostgreSQL · PHPUnit · JMeter · K6 · Playwright"
+    "h3": "MySQL وPostgreSQL · PHPUnit · JMeter · K6 · Playwright",
+    "kicker": "نبذة"
   },
   "experience": {
     "title": "الخبرة العملية",
@@ -84,11 +89,12 @@
       "languages": "<strong>اللغات:</strong> عربية (لغة أم) · إنجليزية (احترافية) · ألمانية (جيدة)"
     },
     "independent": "عمل حر",
-    "details": "المهام والمسؤوليات"
+    "details": "المهام والمسؤوليات",
+    "kicker": "المسار"
   },
   "skills": {
     "title": "المهارات الأساسية",
-    "lead": "مجموعات مهارات مطابقة لسيرتي الذاتية — بدون أرقام تعبيرية وهمية.",
+    "lead": "قدرات مجمّعة حسب العمل الذي تدعمه، دون أشرطة نسب مئوية.",
     "g1Title": "Backend وواجهات API",
     "g1Hint": "طبقة التطبيق والواجهات البرمجية",
     "g2Title": "ERP وأتمتة",
@@ -97,12 +103,27 @@
     "gFrontendHint": "طبقات الواجهة التي أعمل بها",
     "g3Title": "قواعد البيانات",
     "g3Hint": "الموثوقية وتحسين ORM",
-    "gInfraTitle": "DevOps وبنية تحتية",
-    "gInfraHint": "CI/CD وحاويات وأسس التشغيل",
+    "gInfraTitle": "البنية التحتية",
+    "gInfraHint": "الخوادم والافتراضية والتسليم",
     "g4Title": "أدوات وتكاملات",
     "g4Hint": "التسليم والخدمات الخارجية",
     "g6Title": "الاختبارات والجودة",
-    "g6Hint": "اختبارات آلية واختبار تحميل"
+    "g6Hint": "اختبارات آلية واختبار تحميل",
+    "kicker": "القدرات",
+    "gBackendTitle": "هندسة الخلفية",
+    "gBackendHint": "منطق التطبيق والخدمات والعمل عبر الطوابير",
+    "gErpTitle": "تطوير أنظمة ERP",
+    "gErpHint": "وحدات Odoo ونقاط البيع وسير المستودع",
+    "gApiTitle": "هندسة واجهات API",
+    "gApiHint": "عقود REST والمصادقة وإعادة المحاولة",
+    "gAutomationTitle": "الأتمتة",
+    "gAutomationHint": "المراقبة وجسور سير العمل",
+    "gDatabasesTitle": "قواعد البيانات",
+    "gDatabasesHint": "البيانات العلائقية وأداء الاستعلامات",
+    "gQaTitle": "الاختبار وضمان الجودة",
+    "gQaHint": "فحوصات آلية واختبار الحمل",
+    "gToolsTitle": "الأدوات والتكاملات",
+    "gToolsHint": "أدوات التسليم والخدمات الخارجية"
   },
   "projects": {
     "title": "مشاريع مختارة",
@@ -125,7 +146,9 @@
       "challenge": "التحدي",
       "approach": "التنفيذ",
       "result": "النتيجة",
-      "original": "فتح الصورة بالحجم الكامل"
+      "original": "فتح الصورة بالحجم الكامل",
+      "overview": "نظرة عامة",
+      "technologies": "التقنيات"
     },
     "items": {
       "odoo-food-wms": {
@@ -192,7 +215,8 @@
         "period": "أغسطس 2023",
         "description": "نظام CRUD آمن لإدارة السجلات المدنية والمصادقة على ASP.NET Web Forms وSQL Server."
       }
-    }
+    },
+    "kicker": "أعمال مختارة"
   },
   "contact": {
     "title": "تواصل معي",
@@ -211,10 +235,74 @@
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn"
-    }
+    },
+    "kicker": "تواصل",
+    "headline": "لنبنِ شيئاً ذا معنى."
   },
   "footer": {
     "tagline": "Backend · Odoo · APIs · أتمتة",
-    "copyright": "© 2026 فادي سمير بطرس."
+    "copyright": "© 2026 فادي سمير بطرس.",
+    "backToTop": "العودة إلى الأعلى"
+  },
+  "architecture": {
+    "kicker": "توقيع",
+    "title": "البنية خلف عملي",
+    "lead": "خريطة مفاهيمية لطريقة تنظيم الأنظمة، مرتبطة بمشاريع موثّقة. ليست مخططاً لمنصة واحدة منشورة.",
+    "conceptual": "خريطة خبرة مفاهيمية",
+    "related": "مشاريع مرتبطة",
+    "nodes": {
+      "clients": {
+        "title": "تطبيقات العملاء",
+        "body": "واجهات أربطها بمنطق الخلفية وأنظمة ERP، بما فيها عميل نقاط بيع Next.js وتطبيق متطوعين بـ React."
+      },
+      "pos": {
+        "title": "أنظمة نقاط البيع",
+        "body": "عمل POS متعدد الشركات على Odoo يشمل الإيصالات وطلبات الولاء ووصول REST لواجهة مستقلة."
+      },
+      "apis": {
+        "title": "واجهات REST",
+        "body": "واجهات Laravel وOdoo التي تعرض العمليات التجارية لتطبيقات أخرى."
+      },
+      "auth": {
+        "title": "المصادقة",
+        "body": "تسجيل الدخول والتحقق من الهوية في منصات مثل VisionMate ونظام السجل المدني."
+      },
+      "logic": {
+        "title": "منطق الأعمال",
+        "body": "قواعد المجال للمطابخ والمستودعات والمسارات الأكاديمية والعمليات الداخلية."
+      },
+      "laravel": {
+        "title": "خدمات Laravel",
+        "body": "طبقات الخدمات وموارد API وبنية التطبيق المستخدمة في مشاريع Laravel."
+      },
+      "odoo": {
+        "title": "Odoo ERP",
+        "body": "إعداد Odoo 19 Community ووحدات مخصّصة لعمليات المطاعم والمستودعات."
+      },
+      "owl": {
+        "title": "OWL",
+        "body": "واجهة OWL في Odoo المستخدمة لشاشة المطبخ الإنتاجية."
+      },
+      "bus": {
+        "title": "Odoo Bus",
+        "body": "تحديثات الطلبات المباشرة إلى شاشات المطبخ عبر Odoo Bus."
+      },
+      "databases": {
+        "title": "قواعد البيانات",
+        "body": "MySQL وPostgreSQL وSQL Server المستخدمة في الأنظمة المعروضة."
+      },
+      "queues": {
+        "title": "الطوابير",
+        "body": "مهام الطابور في خلفية Smart Expense Tracker."
+      },
+      "automation": {
+        "title": "الأتمتة",
+        "body": "مسارات n8n التي تنقل الأحداث التشغيلية بين الأنظمة."
+      },
+      "integrations": {
+        "title": "التكاملات الخارجية",
+        "body": "Stripe وFirebase وTelegram وخدمات مشابهة مرتبطة بمشاريع موثّقة."
+      }
+    }
   }
 }

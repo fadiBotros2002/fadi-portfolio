@@ -12,6 +12,23 @@ for (const file of ['i18n/config', 'i18n/loader', 'projects-catalog', 'projects'
 const catalog = vm.runInContext('PROJECTS_CATALOG', env);
 const imagesOf = vm.runInContext('imagesOf', env);
 const markup = read('index.html') + fs.readdirSync('components').map(f => read('components/' + f)).join('');
+const assembled = read('index.html');
+assert.ok(!assembled.includes('<!-- @include '), 'index.html still has include markers; run node scripts/assemble.js');
+assert.ok(!assembled.includes('id="hero"></div>'), 'index.html still uses empty component mounts');
+for (const file of fs.readdirSync('components')) {
+    const fragment = read('components/' + file).trim();
+    assert.ok(assembled.includes(fragment), 'index.html is missing assembled ' + file + '; run node scripts/assemble.js');
+}
+for (const font of [
+    'assets/fonts/manrope-latin-wght.woff2',
+    'assets/fonts/ibm-plex-sans-arabic-400.woff2',
+    'assets/fonts/ibm-plex-mono-400.woff2',
+    'assets/images/fadi.webp',
+    'assets/images/fadi.png',
+    'assets/images/fadi-fallback.jpg'
+]) {
+    assert.ok(fs.existsSync(font), font);
+}
 assert.equal(new Set(catalog.map(p => p.id)).size, catalog.length);
 for (const lang of ['en', 'de', 'ar']) {
     env.I18n.data = JSON.parse(read('assets/i18n/' + lang + '.json'));

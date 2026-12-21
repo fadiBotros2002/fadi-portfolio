@@ -1,15 +1,24 @@
-<section id="projects">
+<section id="projects" class="projects">
   <div class="container" id="odoo-projects">
+    <div class="section-kicker" data-i18n="projects.kicker">Selected work</div>
     <div class="work-head">
-      <h2 data-i18n="projects.title"></h2>
+      <h2 data-i18n="projects.title">Selected projects</h2>
       <div class="filters" role="group" data-i18n-aria-label="projects.title">
-        <button data-filter="all" aria-pressed="true" data-i18n="projects.ui.all"></button>
-        <button data-filter="odoo" aria-pressed="false" data-i18n="projects.odooTitle"></button>
-        <button data-filter="software" aria-pressed="false" data-i18n="projects.softwareTitle"></button>
+        <button data-filter="all" aria-pressed="true" data-i18n="projects.ui.all">All</button>
+        <button data-filter="odoo" aria-pressed="false" data-i18n="projects.odooTitle">Odoo ERP</button>
+        <button data-filter="software" aria-pressed="false" data-i18n="projects.softwareTitle">Software &amp; automation</button>
       </div>
     </div>
-    <div id="odooProjectsGrid" class="grid" role="group" data-i18n-aria-label="projects.odooTitle"></div>
-    <div id="projectsGrid" class="grid" role="group" data-i18n-aria-label="projects.softwareTitle"></div>
+    <p class="section-lead" data-i18n="projects.lead">Odoo ERP implementations plus Laravel backends — screenshots and demos where available.</p>
+    <div id="odooProjectsGrid" class="project-stack" role="group" data-i18n-aria-label="projects.odooTitle"></div>
+    <div id="projectsGrid" class="project-stack" role="group" data-i18n-aria-label="projects.softwareTitle"></div>
   </div>
   <dialog id="study" aria-labelledby="study-title"></dialog>
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <header>
+      <h2 id="lightbox-title" class="visually-hidden">Image</h2>
+      <button type="button" data-lightbox-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <img alt="">
+  </dialog>
 </section>

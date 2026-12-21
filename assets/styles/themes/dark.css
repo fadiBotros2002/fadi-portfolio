@@ -1,12 +1,35 @@
 [data-theme="dark"] {
-  --bg:#0b0c10;
-  --panel:#14151c;
-  --ink:#f6f7ff;
-  --sub:#b1b5c5;
-  --line:#292b36;
-  --accent:#ada5ff;
-  --tint:#27244a;
-  --glow:#26214b;
-  --green:#6addac;
-  --shadow:0 12px 36px #0003;
+  color-scheme: dark;
+
+  --color-bg: #08090B;
+  --color-surface: #111317;
+  --color-elevated: #191B20;
+  --color-text: #F5F5F2;
+  --color-text-secondary: #A1A5AD;
+  --color-border: #2A2D34;
+  --color-border-strong: #3A3E48;
+  --color-accent: #C8B28A;
+  --color-accent-hover: #D4C3A3;
+  --color-accent-subtle: #1C1A16;
+  --color-accent-line: color-mix(in srgb, #C8B28A 38%, #2A2D34);
+  --color-success: #7DCAA0;
+  --color-focus: #C8B28A;
+  --color-overlay: rgb(8 9 11 / 0.72);
+  --color-inverse: #08090B;
+  --color-stage: #16181D;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 12px 32px rgb(0 0 0 / 0.38);
+  --shadow-lg: 0 24px 56px rgb(0 0 0 / 0.48);
+
+  /* Legacy aliases used by the current section CSS */
+  --bg: var(--color-bg);
+  --panel: var(--color-surface);
+  --ink: var(--color-text);
+  --sub: var(--color-text-secondary);
+  --line: var(--color-border);
+  --accent: var(--color-accent);
+  --tint: var(--color-accent-subtle);
+  --glow: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --green: var(--color-success);
+  --shadow: var(--shadow-md);
 }

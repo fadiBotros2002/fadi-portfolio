@@ -1,36 +1,45 @@
 # Site architecture
 
-Static shell: `index.html` loads HTML fragments **in parallel** (`Promise.all`) into placeholders, then JS applies i18n and renders projects.
+Static site: `index.html` already contains the assembled section markup. `components/*.html` remain the editable source. After editing a fragment, run `node scripts/assemble.js`. Locale JSON is still fetched at runtime.
 
 ## Live entrypoints (use these)
 
 | Path | Role |
 |------|------|
-| `index.html` | Shell: skip link, `<main id="main">`, mounts `#navigation`, `#hero`, … `#footer`; early theme/lang FOUC script |
+| `index.template.html` | Shell: skip link, SVG sprite, early theme/lang script, `@include` markers |
+| `index.html` | Assembled page served to visitors. Do not edit by hand |
 | `components/*.html` | Section markup; copy via `data-i18n` / `data-i18n-aria-label` / `data-i18n-alt` |
+| `scripts/assemble.js` | Inlines components into `index.html` |
 | `js/i18n/config.js` | Locales, cycle, `basePath` |
 | `js/i18n/loader.js` | `window.I18n` — load JSON, `t()`, `apply()` (text, aria-label, alt) |
 | `js/projects-catalog.js` | `PROJECTS_CATALOG` structure only (no user-facing text) |
-| `js/projects.js` | Renders into `#odooProjectsGrid` + `#projectsGrid` by `group` |
+| `js/projects.js` | Editorial project render, galleries, case studies, lightbox |
+| `js/architecture.js` | Conceptual architecture map |
+| `js/motion.js` | Reveals and magnetic buttons; skipped when reduced motion is on |
 | `js/app.js` | Theme, language picker, accessible nav, **catalog count**; `renderProjects()` |
-| `styles/main.css` | Design tokens, layout, responsive sections and dialogs |
+| `styles/main.css` | Design tokens, type, motion, layout, responsive sections and dialogs |
 | `assets/styles/themes/{light,dark}.css` | Semantic theme tokens |
+| `assets/fonts/` | Self-hosted Manrope, IBM Plex Sans Arabic, IBM Plex Mono |
 | `assets/i18n/{en,ar,de}.json` | All UI + project copy |
 | `netlify.toml` | Deploy |
 
 ## Page sections
 
-Hero → Selected projects → Profile → Work experience → Skills → Contact → Footer.
+Hero → Selected projects → Architecture → Profile → Work experience → Skills → Contact → Footer.
 
-The shell replaces mounts with fragments to avoid duplicate IDs. Local SVG symbols live in the shell. The sticky header uses a single native language picker and theme toggle on all screens. A mobile menu button controls the same navigation links. LinkedIn remains in profile and contact, never in the header.
+The header includes Architecture. LinkedIn stays out of the header. The brand mark is the geometric FB monogram in the header, favicon, and footer.
+
+Local SVG symbols live in the shell. The sticky header uses a single native language picker and theme toggle on all screens. A mobile menu button controls the same navigation links. LinkedIn remains in profile and contact, never in the header.
 
 ## Hero and projects
 
-The hero combines a remote-work status, name, role, summary, two actions (#odoo-projects and #contact), technical focus and the original WebP portrait with PNG fallback. The clock uses Asia/Damascus. Reduced motion disables animation and smooth scrolling.
+The hero is an asymmetric editorial composition: oversized name, two-line statement, role, remote-work status, catalog count, Damascus clock, and the original WebP portrait with a JPEG fallback. The portrait is not circular and is not framed in a card. Original `fadi.png` stays in the repo. There is no CV download. Reduced motion disables animation and smooth scrolling.
 
-The dynamic non-hidden count appears beside the remote-work status in the hero. The all view lists Odoo first, then software. Filters hide groups without removing cards. Featured cards open localized case studies. Galleries deduplicate the cover and subsequent images and support thumbnails, swipe, keyboard arrows and full resolution links. The dialog closes with Escape, its close button or the backdrop.
+The dynamic non-hidden count appears beside the remote-work status in the hero. English fallback copy is present in the HTML so the first paint is readable before locale JSON arrives. The all view lists Odoo first, then software. Featured projects use a large editorial layout; the rest use a numbered index layout. Filters hide groups without removing cards. Every visible card can open a localized case study. Galleries deduplicate the cover and subsequent images and support thumbnails, swipe, keyboard arrows, and a fullscreen lightbox. Gallery images use `loading="lazy"`. Dialogs close with Escape, the close button, or the backdrop.
 
-Project links focus #project-{id} at startup and after hash changes, resetting a conflicting filter. Hidden entries have no card. All component, JSON, CSS and JS URLs are root absolute.
+The architecture section is a conceptual expertise map. Node copy lives in `architecture.*` and links only to real catalog projects. It is not a diagram of one deployed platform.
+
+Project links focus #project-{id} at startup and after hash changes, resetting a conflicting filter. Hidden entries have no card. All CSS, JS, font and JSON URLs are root absolute.
 
 ### CV deep links (use these)
 
@@ -50,7 +59,7 @@ Preferred path (Netlify 302 → `/?project=…`; do not use 200 rewrite without 
 | All Odoo section | `/#odoo-projects` |
 
 Direct (no redirect): `/?project=odoo-food-wms`  
-`index.html` uses root-absolute `/js`, `/styles`, `/components`.
+`index.html` uses root-absolute asset paths.
 
 ## Legacy / unused for the live page
 
@@ -62,11 +71,11 @@ Prefer not to extend unless migrating away from `js/app.js`:
 
 ## Runtime flow
 
-1. Early script sets `data-theme`, `color-scheme`, + `lang`/`dir` from `localStorage`.
-2. Component HTML fetched **in parallel** (`Promise.all`) into placeholders.
+1. Early script sets `data-theme`, `color-scheme`, + `lang`/`dir`. Theme priority: `localStorage.theme`, then `prefers-color-scheme`, then dark.
+2. Assembled HTML paints immediately. No component `fetch`.
 3. `PortfolioApp` → `I18n.load(lang)` → `applyTranslations()` → `renderProjects()` + catalog count.
 4. Language change: reload locale JSON, re-apply DOM + re-render projects.
 
 ## Design constraints
 
-Visual identity: Linear/Vercel-inspired, semantic tokens, Inter (EN/DE), IBM Plex Sans Arabic (AR), JetBrains Mono for technical labels. Light remains the default unless `localStorage.theme` is set. Support light/dark, en/ar RTL/de. Do not migrate off the static HTML/CSS/vanilla JS stack.
+Identity: semantic tokens, Manrope (EN/DE), IBM Plex Sans Arabic (AR), IBM Plex Mono for technical labels. Dark champagne `#C8B28A` and light bronze `#80643D` are restrained accents. Theme fallback is dark unless a saved preference or OS light preference exists. Support light/dark, en/ar RTL/de. Do not migrate off the static HTML/CSS/vanilla JS stack. No GSAP. Motion uses CSS and pointer listeners in `js/motion.js`.
