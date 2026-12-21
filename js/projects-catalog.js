@@ -11,6 +11,24 @@ const WAZEFNI_VIDEO =
 const PROJECTS_CATALOG = [
     /* ——— Odoo ——— */
     {
+        id: 'odoo-kds',
+        group: 'odoo',
+        icon: 'fas fa-utensils',
+        image: '/assets/images/projects/odoo/kds/cover.png',
+        gallery: [
+            '/assets/images/projects/odoo/kds/cover.png',
+            '/assets/images/projects/odoo/kds/1.png',
+            '/assets/images/projects/odoo/kds/2.png',
+            '/assets/images/projects/odoo/kds/3.png',
+            '/assets/images/projects/odoo/kds/4.png'
+        ],
+        technologies: ['Odoo 19', 'Python', 'OWL', 'POS', 'REST API'],
+        links: { rows: [], github: null },
+        featured: true,
+        wip: false,
+        minor: false
+    },
+    {
         id: 'odoo-food-wms',
         group: 'odoo',
         icon: 'fas fa-warehouse',
@@ -24,24 +42,6 @@ const PROJECTS_CATALOG = [
             '/assets/images/projects/odoo/food-wms/5.png'
         ],
         technologies: ['Odoo 19', 'Inventory', 'Purchase', 'Sales', 'Lots'],
-        links: { rows: [], github: null },
-        featured: true,
-        wip: false,
-        minor: false
-    },
-    {
-        id: 'odoo-kds',
-        group: 'odoo',
-        icon: 'fas fa-utensils',
-        image: '/assets/images/projects/odoo/kds/cover.png',
-        gallery: [
-            '/assets/images/projects/odoo/kds/cover.png',
-            '/assets/images/projects/odoo/kds/1.png',
-            '/assets/images/projects/odoo/kds/2.png',
-            '/assets/images/projects/odoo/kds/3.png',
-            '/assets/images/projects/odoo/kds/4.png'
-        ],
-        technologies: ['Odoo 19', 'Python', 'OWL', 'POS', 'REST API'],
         links: { rows: [], github: null },
         featured: true,
         wip: false,

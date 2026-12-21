@@ -250,6 +250,18 @@
     "lead": "خريطة مفاهيمية لطريقة تنظيم الأنظمة، مرتبطة بمشاريع موثّقة. ليست مخططاً لمنصة واحدة منشورة.",
     "conceptual": "خريطة خبرة مفاهيمية",
     "related": "مشاريع مرتبطة",
+    "flowsLabel": "مسارات مشاريع موثّقة",
+    "flowAll": "كل العلاقات",
+    "flowKds": "Odoo KDS",
+    "flowVision": "VisionMate",
+    "flowProxmox": "مراقبة Proxmox",
+    "listFallback": "قائمة البنية",
+    "keyboard": "استخدم أسهم لوحة المفاتيح للتنقل بين التقنيات.",
+    "flowCopy": {
+      "odoo-kds": "تصل نقطة البيع وعميل Next.js إلى Odoo. تنتقل طلبات المطبخ المباشرة عبر Odoo Bus إلى شاشة OWL.",
+      "visionmate": "يصل العميل إلى واجهة Laravel. تبقى فحوصات الأدوار والسجلات خلف تلك الواجهة.",
+      "proxmox-alerts": "تنتقل أحداث Proxmox API عبر n8n وتصل كتنبيهات Telegram."
+    },
     "nodes": {
       "clients": {
         "title": "تطبيقات العملاء",

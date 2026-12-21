@@ -4,9 +4,21 @@
     <h2 data-i18n="architecture.title">The architecture behind my work</h2>
     <p class="section-lead" data-i18n="architecture.lead">A conceptual map of how I structure systems, linked to verified projects. This is not a diagram of one deployed platform.</p>
     <p class="architecture-note" data-i18n="architecture.conceptual">Conceptual expertise map</p>
+    <div class="architecture-flows" id="architecture-flows" role="tablist" data-i18n-aria-label="architecture.flowsLabel"></div>
     <div class="architecture-layout">
-      <ol class="architecture-flow" id="architecture-flow"></ol>
+      <div class="architecture-stage" id="architecture-stage">
+        <svg class="architecture-svg" id="architecture-svg" viewBox="0 0 1000 640" preserveAspectRatio="none" role="img" aria-labelledby="architecture-svg-title architecture-svg-desc">
+          <title id="architecture-svg-title" data-i18n="architecture.title">The architecture behind my work</title>
+          <desc id="architecture-svg-desc" data-i18n="architecture.lead">A conceptual map of how I structure systems, linked to verified projects. This is not a diagram of one deployed platform.</desc>
+        </svg>
+        <div class="architecture-nodes" id="architecture-nodes"></div>
+        <ol class="architecture-mobile" id="architecture-mobile"></ol>
+      </div>
       <aside class="architecture-panel" id="architecture-panel" aria-live="polite"></aside>
     </div>
+    <details class="architecture-fallback">
+      <summary data-i18n="architecture.listFallback">Architecture list</summary>
+      <ol class="architecture-flow" id="architecture-flow"></ol>
+    </details>
   </div>
 </section>

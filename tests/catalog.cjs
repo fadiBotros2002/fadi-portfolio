@@ -25,7 +25,9 @@ for (const font of [
     'assets/fonts/ibm-plex-mono-400.woff2',
     'assets/images/fadi.webp',
     'assets/images/fadi.png',
-    'assets/images/fadi-fallback.jpg'
+    'assets/images/fadi-fallback.jpg',
+    'assets/images/fadi-cutout.webp',
+    'assets/images/fadi-cutout.png'
 ]) {
     assert.ok(fs.existsSync(font), font);
 }

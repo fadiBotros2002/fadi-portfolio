@@ -76,7 +76,10 @@ class PortfolioApp {
     setupHeaderState() {
         const header = document.querySelector('.site-header');
         if (!header) return;
-        const update = () => header.classList.toggle('is-scrolled', scrollY > 12);
+        const update = () => {
+            header.classList.toggle('is-scrolled', scrollY > 12);
+            header.classList.toggle('is-compact', scrollY > 48);
+        };
         update();
         window.addEventListener('scroll', update, { passive: true });
     }
@@ -342,6 +345,12 @@ class PortfolioApp {
             } catch {
                 this.showNotification(failed, 'error');
             }
+            document.querySelectorAll('[data-copy]').forEach(button => {
+                if (button.dataset.copy === text) {
+                    button.classList.add('is-copied');
+                    window.setTimeout(() => button.classList.remove('is-copied'), 1600);
+                }
+            });
         };
         window.openMap = () => {
             window.open('https://maps.google.com/?q=Damascus,Syria', '_blank', 'noopener,noreferrer');

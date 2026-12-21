@@ -250,6 +250,18 @@
     "lead": "A conceptual map of how I structure systems, linked to verified projects. This is not a diagram of one deployed platform.",
     "conceptual": "Conceptual expertise map",
     "related": "Related projects",
+    "flowsLabel": "Verified project flows",
+    "flowAll": "All relationships",
+    "flowKds": "Odoo KDS",
+    "flowVision": "VisionMate",
+    "flowProxmox": "Proxmox monitoring",
+    "listFallback": "Architecture list",
+    "keyboard": "Use arrow keys to move between technologies.",
+    "flowCopy": {
+      "odoo-kds": "POS and the Next.js client reach Odoo. Live kitchen orders travel over Odoo Bus to the OWL display.",
+      "visionmate": "The client reaches the Laravel API. Role checks and stored records stay behind that API.",
+      "proxmox-alerts": "Proxmox API events move through n8n and arrive as Telegram alerts."
+    },
     "nodes": {
       "clients": {
         "title": "Client applications",

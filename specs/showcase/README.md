@@ -4,8 +4,8 @@ One file per portfolio card (`id` matches `js/projects-catalog.js`).
 
 | Spec | Catalog id | Group |
 |------|------------|-------|
-| [odoo-food-wms.md](./odoo-food-wms.md) | `odoo-food-wms` | odoo |
 | [odoo-kds.md](./odoo-kds.md) | `odoo-kds` | odoo |
+| [odoo-food-wms.md](./odoo-food-wms.md) | `odoo-food-wms` | odoo |
 | [visionmate.md](./visionmate.md) | `visionmate` | software |
 | [wazefni.md](./wazefni.md) | `wazefni` | software |
 | [tawtheeq.md](./tawtheeq.md) | `tawtheeq` | software — **hidden** (keep; restore with `hidden: false`) |

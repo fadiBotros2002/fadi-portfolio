@@ -1,39 +1,54 @@
 <section id="home" class="hero">
   <div class="hero-atmosphere" aria-hidden="true"></div>
-  <svg class="hero-paths" viewBox="0 0 1200 800" aria-hidden="true" focusable="false">
-    <path d="M40 620 H280 L340 540 H620 L700 460 H980"/>
-    <path d="M80 180 H260 L320 250 H540"/>
-    <circle cx="280" cy="620" r="3.5"/>
-    <circle cx="700" cy="460" r="3.5"/>
-    <circle cx="320" cy="250" r="3.5"/>
+  <svg class="hero-grid" viewBox="0 0 1440 900" aria-hidden="true" focusable="false">
+    <g class="hero-grid__lines">
+      <path d="M36 86 H118"/>
+      <path d="M36 86 V168"/>
+      <path d="M1404 86 H1322"/>
+      <path d="M1404 86 V168"/>
+      <path d="M36 814 H118"/>
+      <path d="M36 814 V732"/>
+      <path d="M1404 814 H1322"/>
+      <path d="M1404 814 V732"/>
+      <path class="hero-grid__path" d="M118 86 H196 L228 118"/>
+    </g>
+    <g class="hero-grid__nodes">
+      <circle cx="118" cy="86" r="2.2"/>
+      <circle cx="228" cy="118" r="2.2"/>
+      <circle cx="1322" cy="814" r="2.2"/>
+    </g>
+    <circle class="hero-grid__pulse" r="3">
+      <animateMotion dur="7.5s" repeatCount="indefinite" path="M118 86 H196 L228 118"/>
+    </circle>
   </svg>
   <div class="hero-stage">
     <div class="hero-copy">
-      <div class="meta">
+      <div class="meta hero-enter" data-enter="1">
         <p class="availability" data-i18n="hero.status">Open to remote work</p>
         <span class="count"><span data-stat="catalog-count">8</span> <span data-i18n="hero.statProjects">selected projects</span></span>
       </div>
-      <h1>
+      <h1 class="hero-enter" data-enter="2">
         <span class="hero-name" data-i18n="hero.name">Fadi Botros</span><span class="dot">.</span>
       </h1>
       <p class="hero-lines">
-        <span data-i18n="hero.line1">Engineering systems.</span>
-        <span data-i18n="hero.line2">Simplifying complexity.</span>
+        <span class="hero-enter" data-enter="3" data-i18n="hero.line1">Engineering systems.</span>
+        <span class="hero-enter" data-enter="4" data-i18n="hero.line2">Simplifying complexity.</span>
       </p>
-      <p class="role" data-i18n="hero.subtitle">Backend Software Engineer &amp; Odoo Developer</p>
-      <p class="summary" data-i18n="hero.summary">I build Laravel APIs and customize Odoo for the way teams work, from routing kitchen orders to tracking warehouse stock.</p>
-      <div class="actions">
+      <p class="role hero-enter" data-enter="5" data-i18n="hero.subtitle">Backend Software Engineer &amp; Odoo Developer</p>
+      <p class="summary hero-enter" data-enter="5" data-i18n="hero.summary">I build Laravel APIs and customize Odoo for the way teams work, from routing kitchen orders to tracking warehouse stock.</p>
+      <div class="actions hero-enter" data-enter="7">
         <a href="#odoo-projects" class="btn primary magnetic"><span data-i18n="hero.viewProjects">Explore my work</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="#contact" class="btn magnetic"><svg class="icon envelope" aria-hidden="true"><use href="#i-envelope"/></svg><span data-i18n="hero.contactMe">Get in touch</span></a>
       </div>
-      <div class="identity" data-i18n-aria-label="hero.identityLabel">
+      <div class="identity hero-enter" data-enter="7" data-i18n-aria-label="hero.identityLabel">
         <span>Laravel</span><span>Odoo</span><span>REST APIs</span><span data-i18n="hero.identityAutomation">Automation</span>
       </div>
     </div>
-    <figure class="hero-portrait">
+    <figure class="hero-portrait hero-enter" data-enter="6">
+      <div class="hero-portrait__glow" aria-hidden="true"></div>
       <picture>
-        <source srcset="/assets/images/fadi.webp" type="image/webp">
-        <img src="/assets/images/fadi-fallback.jpg" alt="Fadi Sameer Botros" data-i18n-alt="hero.portraitAlt" width="960" height="960" fetchpriority="high" decoding="async">
+        <source srcset="/assets/images/fadi-cutout.webp" type="image/webp">
+        <img src="/assets/images/fadi-cutout.png" alt="Fadi Sameer Botros" data-i18n-alt="hero.portraitAlt" width="1100" height="1100" fetchpriority="high" decoding="async">
       </picture>
       <figcaption>
         <span data-i18n="about.location">Damascus, Syria</span>

@@ -4,7 +4,7 @@
 |--|--|
 | Catalog id | `odoo-kds` |
 | Group | `odoo` |
-| Role on site | Featured ASAS Odoo work |
+| Role on site | Featured ASAS Odoo work; first card in the Odoo group |
 | Stack (tags) | Odoo 19, Python, OWL, POS, REST API |
 
 ## What it is

@@ -4,7 +4,7 @@
 |--|--|
 | Catalog id | `odoo-food-wms` |
 | Group | `odoo` |
-| Role on site | Featured Odoo personal project |
+| Role on site | Featured Odoo personal project; second card in the Odoo group |
 | Stack (tags) | Odoo 19, Inventory, Purchase, Sales, Lots |
 
 ## What it is

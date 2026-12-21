@@ -104,8 +104,8 @@ Copy (title, period, description, link labels) lives **only** in i18n JSON, neve
 
 | id | group | Notes |
 |----|-------|--------|
+| `odoo-kds` | odoo | Featured; shown first; screenshots `assets/images/projects/odoo/kds/` |
 | `odoo-food-wms` | odoo | Featured; screenshots `assets/images/projects/odoo/food-wms/` |
-| `odoo-kds` | odoo | Featured; screenshots `assets/images/projects/odoo/kds/` |
 | `visionmate` | software | Featured; LinkedIn video + TEXPO rows; no card image in catalog |
 | `wazefni` | software | Featured; LinkedIn video row; no card image in catalog |
 | `tawtheeq` | software | **`hidden: true`**. Keep catalog, i18n, images. CV name in specs: ASAS EDMS |

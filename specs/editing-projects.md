@@ -36,8 +36,8 @@
 
 | id | group | Notes |
 |----|-------|--------|
-| `odoo-food-wms` | odoo | Images in `odoo/food-wms/cover.png` + `1.png`…`5.png` |
-| `odoo-kds` | odoo | Images in `odoo/kds/cover.png` + `1.png`…`4.png` |
+| `odoo-kds` | odoo | Shown first. Images in `odoo/kds/cover.png` + `1.png`…`4.png`; WebP siblings sit beside the PNGs |
+| `odoo-food-wms` | odoo | Images in `odoo/food-wms/cover.png` + `1.png`…`5.png`; WebP siblings sit beside the PNGs |
 | `visionmate` | software | Featured + LinkedIn rows |
 | `wazefni` | software | Featured + LinkedIn video |
 | `tawtheeq` | software | **Hidden** (2026-08-13). Keep catalog + i18n + images; unhide via `hidden: false`. CV name: ASAS EDMS |
@@ -54,7 +54,7 @@ CV rule: projects on the site but missing from the CV may stay; do not delete so
 
 1. Append to `PROJECTS_CATALOG` with `group` + unique `id`.
 2. Add `projects.items.{id}` in **en**, **ar**, and **de**.
-3. Wire images; for Odoo prefer `cover.png` + numbered gallery files (no spaces in filenames).
+3. Wire images; for Odoo prefer `cover.png` + numbered gallery files (no spaces in filenames). Keep the PNG originals and add matching `.webp` files for gallery delivery.
 4. Add `specs/showcase/{id}.md` and list it in `specs/showcase/README.md`.
 5. Project count updates automatically (non-hidden catalog length).
 6. Deep link for CV: `https://YOUR-SITE/#project-{id}` (card gets `id="project-{id}"`).

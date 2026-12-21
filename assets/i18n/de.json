@@ -250,6 +250,18 @@
     "lead": "Eine konzeptionelle Karte, wie ich Systeme strukturiere, verknüpft mit belegten Projekten. Das ist kein Diagramm einer einzelnen produktiven Plattform.",
     "conceptual": "Konzeptionelle Kompetenzkarte",
     "related": "Zugehörige Projekte",
+    "flowsLabel": "Belegte Projektabläufe",
+    "flowAll": "Alle Beziehungen",
+    "flowKds": "Odoo KDS",
+    "flowVision": "VisionMate",
+    "flowProxmox": "Proxmox-Monitoring",
+    "listFallback": "Architekturliste",
+    "keyboard": "Mit den Pfeiltasten zwischen den Technologien wechseln.",
+    "flowCopy": {
+      "odoo-kds": "POS und der Next.js-Client erreichen Odoo. Live-Küchenbestellungen laufen über Odoo Bus zur OWL-Anzeige.",
+      "visionmate": "Der Client erreicht die Laravel-API. Rollenprüfungen und gespeicherte Daten bleiben hinter dieser API.",
+      "proxmox-alerts": "Ereignisse der Proxmox-API laufen über n8n und kommen als Telegram-Hinweise an."
+    },
     "nodes": {
       "clients": {
         "title": "Client-Anwendungen",

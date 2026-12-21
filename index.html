@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="preload" as="image" href="/assets/images/fadi.webp" type="image/webp">
+    <link rel="preload" as="image" href="/assets/images/fadi-cutout.webp" type="image/webp" fetchpriority="high">
     <link rel="preload" as="font" href="/assets/fonts/manrope-latin-wght.woff2" type="font/woff2" crossorigin>
     <title>Fadi Sameer Botros · Backend Software Engineer &amp; Odoo Developer</title>
     <meta name="description" content="Backend Software Engineer and Odoo Developer in Damascus. Laravel APIs, Odoo ERP, and workflow automation. Open to remote work.">
@@ -51,10 +51,10 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Fadi Sameer Botros","jobTitle":"Backend Software Engineer & Odoo Developer","email":"fadibotros99@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Damascus","addressCountry":"SY"},"sameAs":["https://linkedin.com/in/fadi-botros-069668276","https://github.com/fadiBotros2002"]}
     </script>
-    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=v2">
-    <link rel="stylesheet" href="/styles/main.css?v=v2">
-    <link rel="stylesheet" href="/assets/styles/themes/light.css?v=v2">
-    <link rel="stylesheet" href="/assets/styles/themes/dark.css?v=v2">
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=v3">
+    <link rel="stylesheet" href="/styles/main.css?v=v3">
+    <link rel="stylesheet" href="/assets/styles/themes/light.css?v=v3">
+    <link rel="stylesheet" href="/assets/styles/themes/dark.css?v=v3">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -136,40 +136,55 @@
     <main id="main">
         <section id="home" class="hero">
   <div class="hero-atmosphere" aria-hidden="true"></div>
-  <svg class="hero-paths" viewBox="0 0 1200 800" aria-hidden="true" focusable="false">
-    <path d="M40 620 H280 L340 540 H620 L700 460 H980"/>
-    <path d="M80 180 H260 L320 250 H540"/>
-    <circle cx="280" cy="620" r="3.5"/>
-    <circle cx="700" cy="460" r="3.5"/>
-    <circle cx="320" cy="250" r="3.5"/>
+  <svg class="hero-grid" viewBox="0 0 1440 900" aria-hidden="true" focusable="false">
+    <g class="hero-grid__lines">
+      <path d="M36 86 H118"/>
+      <path d="M36 86 V168"/>
+      <path d="M1404 86 H1322"/>
+      <path d="M1404 86 V168"/>
+      <path d="M36 814 H118"/>
+      <path d="M36 814 V732"/>
+      <path d="M1404 814 H1322"/>
+      <path d="M1404 814 V732"/>
+      <path class="hero-grid__path" d="M118 86 H196 L228 118"/>
+    </g>
+    <g class="hero-grid__nodes">
+      <circle cx="118" cy="86" r="2.2"/>
+      <circle cx="228" cy="118" r="2.2"/>
+      <circle cx="1322" cy="814" r="2.2"/>
+    </g>
+    <circle class="hero-grid__pulse" r="3">
+      <animateMotion dur="7.5s" repeatCount="indefinite" path="M118 86 H196 L228 118"/>
+    </circle>
   </svg>
   <div class="hero-stage">
     <div class="hero-copy">
-      <div class="meta">
+      <div class="meta hero-enter" data-enter="1">
         <p class="availability" data-i18n="hero.status">Open to remote work</p>
         <span class="count"><span data-stat="catalog-count">8</span> <span data-i18n="hero.statProjects">selected projects</span></span>
       </div>
-      <h1>
+      <h1 class="hero-enter" data-enter="2">
         <span class="hero-name" data-i18n="hero.name">Fadi Botros</span><span class="dot">.</span>
       </h1>
       <p class="hero-lines">
-        <span data-i18n="hero.line1">Engineering systems.</span>
-        <span data-i18n="hero.line2">Simplifying complexity.</span>
+        <span class="hero-enter" data-enter="3" data-i18n="hero.line1">Engineering systems.</span>
+        <span class="hero-enter" data-enter="4" data-i18n="hero.line2">Simplifying complexity.</span>
       </p>
-      <p class="role" data-i18n="hero.subtitle">Backend Software Engineer &amp; Odoo Developer</p>
-      <p class="summary" data-i18n="hero.summary">I build Laravel APIs and customize Odoo for the way teams work, from routing kitchen orders to tracking warehouse stock.</p>
-      <div class="actions">
+      <p class="role hero-enter" data-enter="5" data-i18n="hero.subtitle">Backend Software Engineer &amp; Odoo Developer</p>
+      <p class="summary hero-enter" data-enter="5" data-i18n="hero.summary">I build Laravel APIs and customize Odoo for the way teams work, from routing kitchen orders to tracking warehouse stock.</p>
+      <div class="actions hero-enter" data-enter="7">
         <a href="#odoo-projects" class="btn primary magnetic"><span data-i18n="hero.viewProjects">Explore my work</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="#contact" class="btn magnetic"><svg class="icon envelope" aria-hidden="true"><use href="#i-envelope"/></svg><span data-i18n="hero.contactMe">Get in touch</span></a>
       </div>
-      <div class="identity" data-i18n-aria-label="hero.identityLabel">
+      <div class="identity hero-enter" data-enter="7" data-i18n-aria-label="hero.identityLabel">
         <span>Laravel</span><span>Odoo</span><span>REST APIs</span><span data-i18n="hero.identityAutomation">Automation</span>
       </div>
     </div>
-    <figure class="hero-portrait">
+    <figure class="hero-portrait hero-enter" data-enter="6">
+      <div class="hero-portrait__glow" aria-hidden="true"></div>
       <picture>
-        <source srcset="/assets/images/fadi.webp" type="image/webp">
-        <img src="/assets/images/fadi-fallback.jpg" alt="Fadi Sameer Botros" data-i18n-alt="hero.portraitAlt" width="960" height="960" fetchpriority="high" decoding="async">
+        <source srcset="/assets/images/fadi-cutout.webp" type="image/webp">
+        <img src="/assets/images/fadi-cutout.png" alt="Fadi Sameer Botros" data-i18n-alt="hero.portraitAlt" width="1100" height="1100" fetchpriority="high" decoding="async">
       </picture>
       <figcaption>
         <span data-i18n="about.location">Damascus, Syria</span>
@@ -208,10 +223,22 @@
     <h2 data-i18n="architecture.title">The architecture behind my work</h2>
     <p class="section-lead" data-i18n="architecture.lead">A conceptual map of how I structure systems, linked to verified projects. This is not a diagram of one deployed platform.</p>
     <p class="architecture-note" data-i18n="architecture.conceptual">Conceptual expertise map</p>
+    <div class="architecture-flows" id="architecture-flows" role="tablist" data-i18n-aria-label="architecture.flowsLabel"></div>
     <div class="architecture-layout">
-      <ol class="architecture-flow" id="architecture-flow"></ol>
+      <div class="architecture-stage" id="architecture-stage">
+        <svg class="architecture-svg" id="architecture-svg" viewBox="0 0 1000 640" preserveAspectRatio="none" role="img" aria-labelledby="architecture-svg-title architecture-svg-desc">
+          <title id="architecture-svg-title" data-i18n="architecture.title">The architecture behind my work</title>
+          <desc id="architecture-svg-desc" data-i18n="architecture.lead">A conceptual map of how I structure systems, linked to verified projects. This is not a diagram of one deployed platform.</desc>
+        </svg>
+        <div class="architecture-nodes" id="architecture-nodes"></div>
+        <ol class="architecture-mobile" id="architecture-mobile"></ol>
+      </div>
       <aside class="architecture-panel" id="architecture-panel" aria-live="polite"></aside>
     </div>
+    <details class="architecture-fallback">
+      <summary data-i18n="architecture.listFallback">Architecture list</summary>
+      <ol class="architecture-flow" id="architecture-flow"></ol>
+    </details>
   </div>
 </section>
         <section id="about" class="about">
@@ -429,7 +456,7 @@
                     <h3 data-i18n="contact.email">Email</h3>
                     <a href="mailto:fadibotros99@gmail.com">fadibotros99@gmail.com</a>
                 </div>
-                <button type="button" class="btn contact-action" data-copy="fadibotros99@gmail.com">
+                <button type="button" class="btn contact-action magnetic" data-copy="fadibotros99@gmail.com">
                     <svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg>
                     <span data-i18n="contact.copy">Copy</span>
                 </button>
@@ -439,7 +466,7 @@
                     <h3 data-i18n="contact.phone">Phone</h3>
                     <a dir="ltr" href="tel:+963938641779">+963 938 641 779</a>
                 </div>
-                <button type="button" class="btn contact-action" data-copy="+963 938641779">
+                <button type="button" class="btn contact-action magnetic" data-copy="+963 938641779">
                     <svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg>
                     <span data-i18n="contact.copy">Copy</span>
                 </button>
@@ -449,7 +476,7 @@
                     <h3 data-i18n="contact.location">Location</h3>
                     <p data-i18n="contact.locationValue">Damascus, Syria</p>
                 </div>
-                <button type="button" class="btn contact-action" data-map>
+                <button type="button" class="btn contact-action magnetic" data-map>
                     <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg>
                     <span data-i18n="contact.map">Map</span>
                 </button>
@@ -490,13 +517,13 @@
     </div>
 </footer>
 
-    <script src="/js/i18n/config.js?v=v2"></script>
-    <script src="/js/i18n/loader.js?v=v2"></script>
-    <script src="/js/projects-catalog.js?v=v2"></script>
-    <script src="/js/projects.js?v=v2"></script>
-    <script src="/js/architecture.js?v=v2"></script>
-    <script src="/js/motion.js?v=v2"></script>
-    <script src="/js/app.js?v=v2"></script>
+    <script src="/js/i18n/config.js?v=v3"></script>
+    <script src="/js/i18n/loader.js?v=v3"></script>
+    <script src="/js/projects-catalog.js?v=v3"></script>
+    <script src="/js/projects.js?v=v3"></script>
+    <script src="/js/architecture.js?v=v3"></script>
+    <script src="/js/motion.js?v=v3"></script>
+    <script src="/js/app.js?v=v3"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async function () {
             if (!window.PortfolioApp) {

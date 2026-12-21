@@ -33,6 +33,42 @@ function getDeepLinkedProjectId() {
 const icon = name => `<svg class="icon ${name}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const label = key => escapeHtml(I18n.t('projects.ui.' + key));
 const imagesOf = project => [...new Set([project.image, ...(project.gallery || [])].filter(Boolean))];
+const webpOf = src => src.replace(/\.png$/i, '.webp');
+const thumbOf = src => src.replace(/\.png$/i, '-thumb.webp');
+let lastDialogFocus = null;
+
+const IMAGE_SIZE = {
+    '/assets/images/projects/odoo/kds/cover.png': [1917, 907],
+    '/assets/images/projects/odoo/kds/1.png': [1900, 891],
+    '/assets/images/projects/odoo/kds/2.png': [1917, 900],
+    '/assets/images/projects/odoo/kds/3.png': [372, 741],
+    '/assets/images/projects/odoo/kds/4.png': [823, 740],
+    '/assets/images/projects/odoo/food-wms/cover.png': [1917, 908],
+    '/assets/images/projects/odoo/food-wms/1.png': [1910, 751],
+    '/assets/images/projects/odoo/food-wms/2.png': [1912, 762],
+    '/assets/images/projects/odoo/food-wms/3.png': [1910, 845],
+    '/assets/images/projects/odoo/food-wms/4.png': [1917, 852],
+    '/assets/images/projects/odoo/food-wms/5.png': [1917, 850],
+    '/assets/images/projects/gs/gs-1.png': [1867, 936],
+    '/assets/images/projects/gs/gs-2.png': [1801, 846],
+    '/assets/images/projects/gs/gs-3.png': [1880, 928],
+    '/assets/images/projects/gs/gs-4.png': [1888, 917],
+    '/assets/images/projects/gs/gs-5.png': [1207, 887],
+    '/assets/images/projects/gs/gs-6.png': [1102, 875],
+    '/assets/images/projects/proxmox_telegram_alertSystem-1.png': [1769, 853],
+    '/assets/images/projects/TELEGRAMproxmox_telegram_alertSystem-2.png': [1408, 947]
+};
+
+function screenMarkup(src, title, index, eager) {
+    const png = escapeHtml(src);
+    const webp = escapeHtml(webpOf(src));
+    const loading = eager ? 'eager' : 'lazy';
+    const size = IMAGE_SIZE[src] || [1600, 900];
+    return `<picture>
+        <source srcset="${webp}" type="image/webp">
+        <img class="screen" src="${png}" alt="${title} · ${index + 1}" width="${size[0]}" height="${size[1]}" loading="${loading}" decoding="async">
+    </picture>`;
+}
 
 function visibleIndex(project) {
     return PROJECTS_CATALOG.filter(p => !p.hidden).findIndex(p => p.id === project.id) + 1;
@@ -81,14 +117,19 @@ function gallery(project, title, index = 0, expanded = false) {
     const images = imagesOf(project);
     const fallback = composition(project, title);
     if (!images.length) return `<button class="stage stage--compose" data-open>${fallback}</button>`;
-    const src = escapeHtml(images[index]);
-    const preview = `<img class="screen" src="${src}" alt="${title} · ${index+1}" loading="lazy" decoding="async">${fallback}`;
-    return `<div class="gallery" data-index="${index}" role="group" aria-label="${title}">
-        ${expanded ? `<button class="stage" data-lightbox aria-label="${label('original')}">${preview}${icon('expand')}</button>`
-          : `<button class="stage" data-open aria-label="${label('zoom')} · ${title}">${preview}${icon('expand')}</button>`}
+    const preview = `${screenMarkup(images[index], title, index, expanded)}${fallback}`;
+    const frame = project.featured || images.length
+        ? `<div class="browser-frame">
+            <div class="browser-frame__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            ${expanded ? `<button class="stage" data-lightbox aria-label="${label('original')}">${preview}${icon('expand')}</button>`
+              : `<button class="stage" data-open aria-label="${label('zoom')} · ${title}">${preview}${icon('expand')}</button>`}
+          </div>`
+        : '';
+    return `<div class="gallery gallery--${escapeHtml(project.id)}" data-index="${index}" role="group" aria-label="${title}">
+        ${frame}
         ${images.length < 2 ? '' : `<div class="strip">
           <button data-step="-1" aria-label="${label('prev')}">${icon('arrow')}</button>
-          <div class="thumbs">${images.map((url,i) => `<button data-slide="${i}" aria-pressed="${i === index}" aria-label="${title} · ${i+1}"><img loading="lazy" decoding="async" src="${escapeHtml(url)}" alt=""></button>`).join('')}</div>
+          <div class="thumbs">${images.map((url,i) => `<button data-slide="${i}" aria-pressed="${i === index}" aria-label="${title} · ${i+1}"><img loading="lazy" decoding="async" src="${escapeHtml(thumbOf(url))}" alt="" width="120" height="72"></button>`).join('')}</div>
           <span dir="ltr" aria-live="polite">${index+1} / ${images.length}</span>
           <button data-step="1" aria-label="${label('next')}">${icon('arrow')}</button>
         </div>`}
@@ -103,7 +144,7 @@ function projectCardHtml(project) {
     const badges = ['featured','wip','minor'].filter(key => project[key])
         .map(key => `<b>${label(key === 'minor' ? 'minorStudent' : key)}</b>`).join('');
     const layout = project.featured ? 'project--feature' : 'project--index';
-    return `<article id="project-${id}" data-project="${id}" tabindex="-1" class="project ${layout} ${project.featured ? 'featured' : ''}">
+    return `<article id="project-${id}" data-project="${id}" tabindex="-1" class="project ${layout} ${project.featured ? 'featured' : ''} project--${id}">
         <div class="project-visual">${gallery(project, title)}</div>
         <div class="body">
             <div class="period"><span class="project-number">${number}</span>${badges}<span>${escapeHtml(copy.period)}</span></div>
@@ -122,19 +163,25 @@ function showStudy(project, index) {
     const dialog = document.querySelector('#study');
     const copy = I18n.data.projects.items[project.id] || {};
     const title = escapeHtml(copy.title || project.id);
+    lastDialogFocus = document.activeElement;
     dialog.dataset.project = project.id;
     dialog.innerHTML = `<header><h2 id="study-title">${title}</h2>
       <button autofocus aria-label="${label('close')}" data-close>${icon('close')}</button></header>
       ${gallery(project, title, index, true)}
-      <div class="body">
-        <h3>${label('overview')}</h3>
-        <p>${escapeHtml(copy.description)}</p>
+      <div class="body case-study">
+        <p class="case-study__period">${escapeHtml(copy.period || '')}</p>
+        <section>
+          <h3>${label('overview')}</h3>
+          <p>${escapeHtml(copy.description)}</p>
+        </section>
         ${['challenge','approach','result'].map(key => {
             const text = copy[key] || '';
-            return text ? `<h3>${label(key)}</h3><p>${escapeHtml(text)}</p>` : '';
+            return text ? `<section><h3>${label(key)}</h3><p>${escapeHtml(text)}</p></section>` : '';
         }).join('')}
-        <h3>${label('technologies')}</h3>
-        <div class="tag-cloud">${project.technologies.map(t => `<span dir="auto">${escapeHtml(t)}</span>`).join('')}</div>
+        <section>
+          <h3>${label('technologies')}</h3>
+          <div class="tag-cloud">${project.technologies.map(t => `<span dir="auto">${escapeHtml(t)}</span>`).join('')}</div>
+        </section>
         <div class="links">${linksFor(project)}</div>
       </div>`;
     dialog.showModal();
@@ -147,6 +194,7 @@ function openLightbox(project, index) {
     const dialog = document.querySelector('#lightbox');
     const copy = I18n.data.projects.items[project.id] || {};
     const title = copy.title || project.id;
+    lastDialogFocus = lastDialogFocus || document.activeElement;
     dialog.dataset.project = project.id;
     dialog.dataset.index = String(index);
     const img = dialog.querySelector('img');
@@ -173,9 +221,17 @@ function moveSlide(root, step, absolute) {
     const index = absolute ?? (Number(gallery.dataset.index) + step + images.length) % images.length;
     gallery.dataset.index = index;
     const screen = gallery.querySelector('.screen');
+    const source = gallery.querySelector('source');
     screen.hidden = false;
     screen.src = images[index];
+    if (source) source.srcset = webpOf(images[index]);
+    const size = IMAGE_SIZE[images[index]] || [1600, 900];
+    screen.width = size[0];
+    screen.height = size[1];
     screen.alt = gallery.getAttribute('aria-label') + ' · ' + (index + 1);
+    screen.classList.remove('is-swap');
+    void screen.offsetWidth;
+    screen.classList.add('is-swap');
     gallery.querySelectorAll('[data-slide]').forEach((btn,i) => btn.setAttribute('aria-pressed', i === index));
     gallery.querySelector('[aria-live]').textContent = (index + 1) + ' / ' + images.length;
     const lightbox = document.querySelector('#lightbox');
@@ -187,8 +243,15 @@ function setupProjects() {
     const dialog = section.querySelector('#study');
     const lightbox = section.querySelector('#lightbox');
     section.addEventListener('error', event => {
-        if (event.target.matches('.screen')) event.target.hidden = true;
+        if (event.target.matches('.screen')) {
+            event.target.hidden = true;
+        }
+        if (event.target.matches('.thumbs img') && event.target.src.includes('-thumb.webp')) {
+            event.target.src = event.target.src.replace(/-thumb\.webp$/i, '.png');
+        }
     }, true);
+    dialog.addEventListener('close', () => lastDialogFocus?.focus?.());
+    lightbox.addEventListener('close', () => lastDialogFocus?.focus?.());
     section.addEventListener('click', event => {
         if (event.target === dialog) {
             const r = dialog.getBoundingClientRect();
@@ -213,6 +276,10 @@ function setupProjects() {
     });
     const direction = () => document.dir === 'rtl' ? -1 : 1;
     section.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            if (lightbox.open) lightbox.close();
+            else if (dialog.open) dialog.close();
+        }
         if (lightbox.open && ['ArrowLeft','ArrowRight'].includes(event.key)) {
             event.preventDefault();
             moveLightbox(direction() * (event.key === 'ArrowRight' ? 1 : -1));
